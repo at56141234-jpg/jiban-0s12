@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal — LightCraft Media</title>
+  <link rel="stylesheet" href="../css/variables.css">
+      <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <style>
+    @keyframes shakeX {
+      0%,100% { transform: translateX(0); }
+      20%,60% { transform: translateX(-8px); }
+      40%,80% { transform: translateX(8px); }
+    }
+    .shake { animation: shakeX 0.5s ease; }
+    .login-error {
+      background: rgba(201,42,74,0.12);
+      color: #C9184A;
+      border: 1px solid rgba(201,42,74,0.2);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      font-size: var(--text-sm);
+      margin-top: 1rem;
+      text-align: center;
+    }
+    .login-success {
+      background: rgba(56,161,105,0.12);
+      color: #38a169;
+      border: 1px solid rgba(56,161,105,0.2);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      font-size: var(--text-sm);
+      margin-top: 1rem;
+      text-align: center;
+    }
+    .login-version {
+      margin-top: 1.5rem;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+<body class="login-page">
+
+  <!-- Floating Film Grain for cinematic feel -->
+  <div id="lc-film-grain" style="opacity: 0.04;"></div>
+
+  <div class="login-card reveal revealed" id="login-card">
+    <!-- Centered Sparkle Logo -->
+    <svg width="48" height="48" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="fill: none; margin: 0 auto 1.5rem;">
+      <defs>
+        <linearGradient id="login-plum-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="var(--lc-plum)" />
+          <stop offset="100%" stop-color="var(--lc-rose-plum)" />
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="45" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" />
+      <text x="50" y="58" font-family="var(--font-display)" font-size="28" font-weight="600" fill="url(#login-plum-grad)" text-anchor="middle">LC</text>
+      <polygon points="50,18 53,26 61,29 53,32 50,40 47,32 39,29 47,26" fill="var(--lc-sparkle)" />
+    </svg>
+
+    <h2 class="admin-login-title">Control Posture</h2>
+    <p class="admin-login-subtitle">LightCraft Agency OS — Authorized Access Only</p>
+
+    <form id="admin-login-form" style="margin-top: var(--space-md);">
+      <div class="form-group">
+        <label class="form-label">Access ID</label>
+        <input type="text" id="login-email" class="form-input" required value="" placeholder="Enter your Access ID" autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Key Password</label>
+        <input type="password" id="login-password" class="form-input" required value="" placeholder="••••••••">
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="login-submit-btn" style="width: 100%; margin-top: 1rem;">Unlock Console →</button>
+    </form>
+    
+    <div id="login-feedback"></div>
+    <div class="login-version">LightCraft OS v3.0 • Supabase Cloud Sync</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script type="module">
+    import { mockAuth } from '../js/supabase.js';
+
+    const form = document.getElementById('admin-login-form');
+    const feedback = document.getElementById('login-feedback');
+    const loginCard = document.getElementById('login-card');
+    const btn = document.getElementById('login-submit-btn');
+
+    // Redirect if already logged in
+    mockAuth.getSession().then(session => {
+      if (session) window.location.href = './index.html';
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const accessId = document.getElementById('login-email').value.trim();
+      const pass = document.getElementById('login-password').value;
+
+      btn.disabled = true;
+      btn.innerText = 'Verifying Authenticity...';
+      feedback.innerHTML = '';
+
+      try {
+        await mockAuth.signIn(accessId, pass);
+        feedback.innerHTML = '<div class="login-success">✓ Credentials verified. Entering workspace...</div>';
+        setTimeout(() => { window.location.href = './index.html'; }, 800);
+      } catch (err) {
+        feedback.innerHTML = `<div class="login-error">⚠ ${err.message}</div>`;
+        loginCard.classList.add('shake');
+        setTimeout(() => loginCard.classList.remove('shake'), 600);
+        btn.disabled = false;
+        btn.innerText = 'Unlock Console →';
+      }
+    });
+  </script>
+</body>
+</html>
+

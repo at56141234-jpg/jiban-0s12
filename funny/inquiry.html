@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Begin Collaboration — LightCraft Media</title>
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/navigation.css">
+  <link rel="stylesheet" href="./css/pages.css">
+  <link rel="stylesheet" href="./css/footer.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/skeleton.css">
+  <style>
+    /* Inquiry specific styling */
+    .inquiry-container {
+      max-width: 750px;
+      margin: var(--space-xl) auto;
+      padding: var(--space-lg);
+    }
+    .form-group-checkbox {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: var(--space-sm);
+      margin-top: 0.5rem;
+    }
+    .checkbox-card {
+      padding: var(--space-sm);
+      border: 1px solid rgba(107,63,160,0.06);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: none;
+      transition: all 0.2s;
+    }
+    .checkbox-card:hover {
+      border-color: var(--lc-lavender);
+    }
+    .checkbox-card.selected {
+      border-color: var(--lc-plum);
+      background: rgba(107,63,160,0.04);
+    }
+    .checkbox-card input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--lc-plum);
+      cursor: none;
+    }
+    /* File list */
+    .uploaded-files-list {
+      margin-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+    .uploaded-file-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--text-xs);
+      background: rgba(107,63,160,0.04);
+      padding: 0.5rem;
+      border-radius: var(--radius-sm);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="nav scrolled">
+    <div class="nav-inner">
+      <a href="./index.html" class="nav-logo">
+        <img src="./assets/logo.jpg" alt="LightCraft Media Logo" class="nav-logo-img" style="height: 40px; width: auto; border-radius: 6px;">
+        <span class="nav-logo-text">LightCraft</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./about.html" class="nav-link">About</a>
+        <div class="mega-menu-trigger">
+          <a href="./services.html" class="nav-link">Services</a>
+          <div class="mega-menu">
+            <a href="./service-detail.html?service=interactive-design" class="mega-menu-item">
+              <div class="mega-menu-item-icon">✧</div>
+              <div class="mega-menu-item-text">
+                <h4>Interactive Design</h4>
+                <p>Bespoke 3D orbs & WebGL timelines.</p>
+              </div>
+            </a>
+            <a href="./service-detail.html?service=luxury-branding" class="mega-menu-item">
+              <div class="mega-menu-item-icon">✦</div>
+              <div class="mega-menu-item-text">
+                <h4>Luxury Branding</h4>
+                <p>Elegant layouts & style direction.</p>
+              </div>
+            </a>
+            <a href="./service-detail.html?service=cinematic-production" class="mega-menu-item">
+              <div class="mega-menu-item-icon">✷</div>
+              <div class="mega-menu-item-text">
+                <h4>Cinematic Production</h4>
+                <p>Motion graphic storytelling & rich audio.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        <a href="./portfolio.html" class="nav-link">Portfolio</a>
+        <a href="./reviews.html" class="nav-link">Reviews</a>
+        <a href="./packages.html" class="nav-link">Packages</a>
+      </nav>
+      <a href="./inquiry.html" class="btn btn-primary btn-sm nav-cta active">Start a Project →</a>
+      <button class="hamburger" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-menu">
+    <a href="./index.html" class="mobile-menu-link">Home</a>
+    <a href="./about.html" class="mobile-menu-link">About</a>
+    <a href="./services.html" class="mobile-menu-link">Services</a>
+    <a href="./portfolio.html" class="mobile-menu-link">Portfolio</a>
+    <a href="./reviews.html" class="mobile-menu-link">Reviews</a>
+    <a href="./packages.html" class="mobile-menu-link">Packages</a>
+    <a href="./inquiry.html" class="mobile-menu-link">Start a Project</a>
+  </div>
+
+  <div class="page-wrapper">
+    <main class="page-content">
+
+      <!-- Inquiry Hero -->
+      <section class="page-hero">
+        <div class="container">
+          <span class="overline">ENGAGEMENT BRIEF</span>
+          <h1>Initiate Collaboration</h1>
+          <p>Please provide your product parameters to initialize a custom design plan.</p>
+        </div>
+      </section>
+
+      <!-- Multi-step Form Progress Indicator -->
+      <section class="inquiry-steps">
+        <div class="inquiry-step active" id="indicator-step-1">
+          <div class="inquiry-step-number">1</div>
+          <span class="inquiry-step-label">Contact</span>
+        </div>
+        <div class="inquiry-step-line"></div>
+        <div class="inquiry-step" id="indicator-step-2">
+          <div class="inquiry-step-number">2</div>
+          <span class="inquiry-step-label">Services</span>
+        </div>
+        <div class="inquiry-step-line"></div>
+        <div class="inquiry-step" id="indicator-step-3">
+          <div class="inquiry-step-number">3</div>
+          <span class="inquiry-step-label">Blueprint</span>
+        </div>
+        <div class="inquiry-step-line"></div>
+        <div class="inquiry-step" id="indicator-step-4">
+          <div class="inquiry-step-number">4</div>
+          <span class="inquiry-step-label">Brief</span>
+        </div>
+        <div class="inquiry-step-line"></div>
+        <div class="inquiry-step" id="indicator-step-5">
+          <div class="inquiry-step-number">5</div>
+          <span class="inquiry-step-label">Assets</span>
+        </div>
+      </section>
+
+      <!-- Step Panels Form -->
+      <section class="inquiry-container">
+        <form id="lead-inquiry-form" action="https://formsubmit.co/lightcraftmedia1@gmail.com" method="POST" class="card" style="padding: var(--space-lg); border-color: rgba(107,63,160,0.06);">
+          
+          <input type="hidden" name="_subject" value="New Project Inquiry - LightCraft Media">
+          <input type="hidden" name="_captcha" value="false">
+          
+          <!-- STEP 1: CONTACT INFO -->
+          <div class="inquiry-step-panel active" id="panel-step-1">
+            <h3 style="margin-bottom: var(--space-md);">Contact Credentials</h3>
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-input" id="lead-name" name="name" required placeholder="Elena Rostova">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Company Name</label>
+              <input type="text" class="form-input" id="lead-company" name="company" required placeholder="Maison Luxury">
+            </div>
+            <div class="split split-50-50">
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-input" id="lead-email" name="email" required placeholder="hello@maison.com">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number (Optional)</label>
+                <input type="tel" class="form-input" id="lead-phone" name="phone" placeholder="+1 (800) 555-0199">
+              </div>
+            </div>
+            
+            <div style="display:flex; justify-content: flex-end; margin-top: 1.5rem;">
+              <button type="button" class="btn btn-primary next-step-btn">Continue →</button>
+            </div>
+          </div>
+
+          <!-- STEP 2: SERVICE SELECTION -->
+          <div class="inquiry-step-panel" id="panel-step-2">
+            <h3 style="margin-bottom: var(--space-md);">Select Required Capabilities</h3>
+            <p style="font-size: var(--text-sm); color: var(--lc-ink-muted); margin-bottom: 1rem;">Choose all configurations that match your deliverables scope.</p>
+            <div class="form-group-checkbox" id="inquiry-services-checkboxes">
+              <!-- Rendered dynamically -->
+            </div>
+            
+            <div style="display:flex; justify-content: space-between; margin-top: 1.5rem;">
+              <button type="button" class="btn btn-secondary prev-step-btn">← Back</button>
+              <button type="button" class="btn btn-primary next-step-btn">Continue →</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: BLUEPRINT SELECTION -->
+          <div class="inquiry-step-panel" id="panel-step-3">
+            <h3 style="margin-bottom: var(--space-md);">Select Engagement Blueprint</h3>
+            <div class="form-group-checkbox" id="inquiry-packages-radios">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <h4 style="margin-top: var(--space-lg); margin-bottom: 0.5rem;">Select Add-ons (Optional)</h4>
+            <div class="form-group-checkbox" id="inquiry-addons-checkboxes">
+              <!-- Rendered dynamically -->
+            </div>
+            
+            <div style="display:flex; justify-content: space-between; margin-top: 1.5rem;">
+              <button type="button" class="btn btn-secondary prev-step-btn">← Back</button>
+              <button type="button" class="btn btn-primary next-step-btn">Continue →</button>
+            </div>
+          </div>
+
+          <!-- STEP 4: PROJECT DETAILS (BRIEF) -->
+          <div class="inquiry-step-panel" id="panel-step-4">
+            <h3 style="margin-bottom: var(--space-md);">Timeline & Budget Ranges</h3>
+            <div class="split split-50-50">
+              <div class="form-group">
+                <label class="form-label">Approximate Budget</label>
+                <select class="form-input" id="lead-budget" name="budget">
+                  <option value="$3k - $5k">$3k – $5k</option>
+                  <option value="$5k - $10k" selected>$5k – $10k</option>
+                  <option value="$10k - $20k">$10k – $20k</option>
+                  <option value="$20k+">$20k+</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Expected Launch Timeline</label>
+                <select class="form-input" id="lead-timeline" name="timeline">
+                  <option value="1-2 Weeks">1–2 Weeks (Urgent)</option>
+                  <option value="3-4 Weeks" selected>3–4 Weeks (Standard)</option>
+                  <option value="6-8 Weeks">6–8 Weeks (Complex)</option>
+                  <option value="8+ Weeks">8+ Weeks</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Project Brief & Goals</label>
+              <textarea class="form-input" id="lead-brief" name="brief" rows="5" required placeholder="Introduce your brand objectives, core visual aesthetic preferences..."></textarea>
+            </div>
+            
+            <div style="display:flex; justify-content: space-between; margin-top: 1.5rem;">
+              <button type="button" class="btn btn-secondary prev-step-btn">← Back</button>
+              <button type="button" class="btn btn-primary next-step-btn">Continue →</button>
+            </div>
+          </div>
+
+          <!-- STEP 5: ASSET UPLOADS -->
+          <div class="inquiry-step-panel" id="panel-step-5">
+            <h3 style="margin-bottom: var(--space-md);">Visual Attachments</h3>
+            <p style="font-size: var(--text-sm); color: var(--lc-ink-muted); margin-bottom: 1rem;">Upload logos, storyboards, copy brief PDFs, or asset references.</p>
+            
+            <div class="upload-zone" id="lead-upload-zone">
+              <div class="upload-zone-icon">⎗</div>
+              <h4>Drag files here or click to browse</h4>
+              <p style="font-size: 11px; opacity:0.6; margin: 0.25rem 0 0 0;">Supports PNG, JPEG, PDF, WebM, MP4 (Max 10MB)</p>
+              <input type="file" id="lead-file-input" multiple style="display: none;">
+            </div>
+
+            <div class="uploaded-files-list" id="lead-uploaded-files">
+              <!-- Upload progress + list items go here -->
+            </div>
+            
+            <div style="display:flex; justify-content: space-between; margin-top: 2rem;">
+              <button type="button" class="btn btn-secondary prev-step-btn">← Back</button>
+              <button type="submit" class="btn btn-primary">Complete Brief Submission ⌲</button>
+            </div>
+          </div>
+
+        </form>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <p>© 2026 LightCraft Media. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script type="module">
+    import { initCustomCursor } from './js/cursor.js';
+    import { initFilmGrain } from './js/grain.js';
+    import { initRouter } from './js/router.js';
+    import { initNavigation } from './js/navigation.js';
+    import { loadInquiryPage } from './js/inquiry.js';
+    import { initLiveEditor } from './js/live-edit.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initCustomCursor();
+      initFilmGrain();
+      initRouter();
+      initNavigation();
+      loadInquiryPage();
+      setTimeout(initLiveEditor, 800);
+    });
+  </script>
+</body>
+</html>
+
+

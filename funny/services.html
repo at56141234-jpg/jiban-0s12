@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — LightCraft Media</title>
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/navigation.css">
+  <link rel="stylesheet" href="./css/pages.css">
+  <link rel="stylesheet" href="./css/footer.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/skeleton.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="nav scrolled">
+    <div class="nav-inner">
+      <a href="./index.html" class="nav-logo">
+        <img src="./assets/logo.jpg" alt="LightCraft Media Logo" class="nav-logo-img" style="height: 40px; width: auto; border-radius: 6px;">
+        <span class="nav-logo-text">LightCraft</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./about.html" class="nav-link">About</a>
+        <div class="mega-menu-trigger">
+          <a href="./services.html" class="nav-link active">Services</a>
+          <div class="mega-menu">
+            <a href="./service-detail.html?service=interactive-design" class="mega-menu-item">
+              <div class="mega-menu-item-icon">✧</div>
+              <div class="mega-menu-item-text">
+                <h4>Interactive Design</h4>
+                <p>Bespoke 3D orbs & WebGL timelines.</p>
+              </div>
+            </a>
+            <a href="./service-detail.html?service=luxury-branding" class="mega-menu-item">
+              <div class="mega-menu-item-icon">✦</div>
+              <div class="mega-menu-item-text">
+                <h4>Luxury Branding</h4>
+                <p>Elegant layouts & style direction.</p>
+              </div>
+            </a>
+            <a href="./service-detail.html?service=cinematic-production" class="mega-menu-item">
+              <div class="mega-menu-item-icon">✷</div>
+              <div class="mega-menu-item-text">
+                <h4>Cinematic Production</h4>
+                <p>Motion graphic storytelling & rich audio.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        <a href="./portfolio.html" class="nav-link">Portfolio</a>
+        <a href="./reviews.html" class="nav-link">Reviews</a>
+        <a href="./packages.html" class="nav-link">Packages</a>
+      </nav>
+      <a href="./inquiry.html" class="btn btn-primary btn-sm nav-cta">Start a Project →</a>
+      <button class="hamburger" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-menu">
+    <a href="./index.html" class="mobile-menu-link">Home</a>
+    <a href="./about.html" class="mobile-menu-link">About</a>
+    <a href="./services.html" class="mobile-menu-link">Services</a>
+    <a href="./portfolio.html" class="mobile-menu-link">Portfolio</a>
+    <a href="./reviews.html" class="mobile-menu-link">Reviews</a>
+    <a href="./packages.html" class="mobile-menu-link">Packages</a>
+    <a href="./inquiry.html" class="mobile-menu-link">Start a Project</a>
+  </div>
+
+  <div class="page-wrapper">
+    <main class="page-content">
+
+      <!-- Services Hero -->
+      <section class="page-hero">
+        <div class="container">
+          <span class="overline">WHAT WE DO</span>
+          <h1>Our Core Capabilities</h1>
+          <p>We combine interactive technology with luxury design layouts to shape distinct digital artifacts.</p>
+        </div>
+      </section>
+
+      <!-- Services List Blocks -->
+      <section class="section" id="services-list-container">
+        <div class="container">
+          <!-- Skeletons initially, then dynamically loaded -->
+          <div class="skeleton skeleton-card" style="margin-bottom: 2rem;"></div>
+          <div class="skeleton skeleton-card" style="margin-bottom: 2rem;"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <p>© 2026 LightCraft Media. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script type="module">
+    import { initCustomCursor } from './js/cursor.js';
+    import { initFilmGrain } from './js/grain.js';
+    import { initRouter } from './js/router.js';
+    import { initNavigation } from './js/navigation.js';
+    import { loadServicesPage } from './js/services.js';
+    import { initLiveEditor } from './js/live-edit.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initCustomCursor();
+      initFilmGrain();
+      initRouter();
+      initNavigation();
+      loadServicesPage();
+      setTimeout(initLiveEditor, 800);
+    });
+  </script>
+</body>
+</html>
+
+

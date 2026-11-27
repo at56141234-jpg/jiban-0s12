@@ -1,0 +1,121 @@
+/* ═══════════════════════════════════════════════════════════════
+   LIGHTCRAFT MEDIA — Base Styles (Premium Pink)
+   ═══════════════════════════════════════════════════════════════ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-base);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-body);
+  color: var(--lc-ink);
+  background-color: var(--lc-surface);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--lc-surface); }
+::-webkit-scrollbar-thumb { background: var(--lc-rose); border-radius: 4px; }
+* { scrollbar-width: thin; scrollbar-color: var(--lc-rose) var(--lc-surface); }
+
+/* Selection */
+::selection { background: var(--lc-rose); color: var(--lc-surface); }
+::-moz-selection { background: var(--lc-rose); color: var(--lc-surface); }
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 400; /* Elegant serif */
+  line-height: var(--lh-display);
+  color: var(--lc-ink);
+}
+
+h1 { font-size: var(--text-4xl); }
+h2 { font-size: var(--text-3xl); }
+h3 { font-size: var(--text-2xl); }
+h4 { font-size: var(--text-xl); }
+h5 { font-size: var(--text-lg); }
+h6 { font-size: var(--text-base); }
+
+p { margin-bottom: 1.5em; max-width: 65ch; color: var(--lc-ink-muted); }
+
+a {
+  color: var(--lc-magenta);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out-expo);
+  cursor: none;
+}
+a:hover { color: var(--lc-deep-rose); }
+
+strong, b { font-weight: 600; color: var(--lc-ink); }
+em, i { font-style: italic; }
+
+img, video { max-width: 100%; height: auto; display: block; }
+img { object-fit: cover; }
+ul, ol { list-style: none; }
+
+button, input, textarea, select {
+  font-family: inherit; font-size: inherit; color: inherit;
+  border: none; outline: none; background: none; cursor: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lc-rose);
+  outline-offset: 2px;
+}
+
+.overline {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--lc-magenta);
+  display: inline-block;
+  margin-bottom: var(--space-sm);
+}
+
+/* ── Highlights & Gradients ──────────────────────────────── */
+.highlight {
+  position: relative;
+  display: inline-block;
+  font-style: italic;
+  font-family: var(--font-display);
+  color: var(--lc-magenta);
+  padding: 0 4px;
+}
+
+.highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 4px; left: 0; width: 100%; height: 30%;
+  background: var(--lc-rose);
+  opacity: 0.3;
+  z-index: -1;
+  border-radius: 4px;
+}
+
+.gradient-text {
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dark-section {
+  background: var(--lc-dark);
+  color: var(--lc-surface-ink);
+}
+.dark-section p { color: var(--lc-surface-muted); }
+.dark-section h1, .dark-section h2, .dark-section h3 { color: var(--lc-surface-ink); }

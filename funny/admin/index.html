@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — LightCraft OS</title>
+  <link rel="stylesheet" href="../css/variables.css">
+      <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+
+  <!-- KPI Grid Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-card-label">Total Leads</div>
+      <div class="kpi-card-value" id="kpi-total-leads">0</div>
+      <div class="kpi-card-change positive">Active Pipeline</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-card-label">New Leads</div>
+      <div class="kpi-card-value" id="kpi-new-leads" style="color: var(--lc-sparkle);">0</div>
+      <div class="kpi-card-change">Requires Contact</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-card-label">Conversions</div>
+      <div class="kpi-card-value" id="kpi-converted-leads">0</div>
+      <div class="kpi-card-change positive" id="kpi-conversion-rate">0% Rate</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-card-label">Pipeline Value</div>
+      <div class="kpi-card-value" id="kpi-pipeline-value">$0</div>
+      <div class="kpi-card-change positive">Estimated Income</div>
+    </div>
+  </div>
+
+  <!-- Content Split: Chart and Feed -->
+  <div class="split split-60-40" style="gap: var(--space-md); align-items: stretch;">
+    
+    <!-- Revenue Trend Chart -->
+    <div class="chart-container">
+      <h3 style="margin-bottom: var(--space-md);">Finance Pipeline Metrics</h3>
+      <div style="width: 100%; height: 260px; position: relative;">
+        <canvas id="revenueChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Recent Activity Feed -->
+    <div class="card" style="padding: var(--space-md); border-color: rgba(107,63,160,0.04);">
+      <h3 style="margin-bottom: var(--space-md);">Recent Activities</h3>
+      <div class="activity-feed" id="dashboard-activity-feed">
+        <!-- Rendered dynamically -->
+        <div class="activity-item">
+          <div class="activity-dot"></div>
+          <div>
+            <div class="activity-text">Database initialized</div>
+            <div class="activity-time">Just now</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Chart.js Library -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script type="module">
+    import { checkAuthAndInjectLayout } from './layout.js';
+    import { fetchSection } from '../js/supabase.js';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 1. Inject layout frame
+      const auth = await checkAuthAndInjectLayout('Console Dashboard');
+      if (!auth) return;
+
+      // 2. Fetch KPIs
+      try {
+        const [leads, finance, services] = await Promise.all([
+          fetchSection('leads'),
+          fetchSection('finance_entries'),
+          fetchSection('services')
+        ]);
+
+        const totalLeads = leads.length;
+        const newLeads = leads.filter(l => l.status === 'new').length;
+        const convertedLeads = leads.filter(l => l.status === 'converted').length;
+        const conversionRate = totalLeads > 0 ? Math.round((convertedLeads / totalLeads) * 100) : 0;
+
+        // Pipeline value sum: mapping lead packages prices if select
+        const packages = await fetchSection('packages');
+        let estimatedValue = 0;
+        leads.forEach(l => {
+          if (l.status !== 'closed_lost') {
+            const pkg = packages.find(p => p.id === l.package_id);
+            if (pkg) {
+              estimatedValue += Number(pkg.price);
+            } else {
+              estimatedValue += 5000; // default estimated size
+            }
+          }
+        });
+
+        // Populate KPIs
+        document.getElementById('kpi-total-leads').innerText = totalLeads;
+        document.getElementById('kpi-new-leads').innerText = newLeads;
+        document.getElementById('kpi-converted-leads').innerText = convertedLeads;
+        document.getElementById('kpi-conversion-rate').innerText = `${conversionRate}% Rate`;
+        document.getElementById('kpi-pipeline-value').innerText = `$${estimatedValue.toLocaleString()}`;
+
+        // 3. Render Chart
+        const ctx = document.getElementById('revenueChart').getContext('2d');
+        
+        // Sum revenue by month
+        const monthlyData = { Jan: 4500, Feb: 8000, Mar: 12000, Apr: 9500, May: 15000, Jun: 18000 };
+        finance.forEach(entry => {
+          if (entry.type === 'income') {
+            const date = new Date(entry.date);
+            const monthName = date.toLocaleString('default', { month: 'short' });
+            if (monthlyData[monthName] !== undefined) {
+              monthlyData[monthName] += Number(entry.amount);
+            } else {
+              monthlyData[monthName] = Number(entry.amount);
+            }
+          }
+        });
+
+        new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: Object.keys(monthlyData),
+            datasets: [{
+              label: 'Gross Income (USD)',
+              data: Object.values(monthlyData),
+              borderColor: '#6b3fa0', // --lc-plum
+              backgroundColor: 'rgba(201, 168, 224, 0.15)', // --lc-lavender
+              borderWidth: 2,
+              tension: 0.35,
+              fill: true,
+              pointBackgroundColor: '#e8b4c8'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false }
+            },
+            scales: {
+              y: { grid: { color: 'rgba(107, 63, 160, 0.03)' }, ticks: { font: { family: 'DM Mono' } } },
+              x: { grid: { display: false }, ticks: { font: { family: 'DM Mono' } } }
+            }
+          }
+        });
+
+        // 4. Render Activity Feed
+        const feed = document.getElementById('dashboard-activity-feed');
+        if (feed) {
+          const activities = [];
+          
+          // Map leads additions as activities
+          leads.slice(-3).forEach(l => {
+            activities.push({
+              text: `New lead brief lodged by ${l.full_name} (${l.company})`,
+              time: new Date(l.created_at || Date.now()).toLocaleTimeString()
+            });
+          });
+
+          // Map finance as activities
+          finance.slice(-2).forEach(f => {
+            activities.push({
+              text: `Payment ledger item logged: $${f.amount.toLocaleString()} from ${f.client_name}`,
+              time: new Date(f.created_at || Date.now()).toLocaleTimeString()
+            });
+          });
+
+          if (activities.length > 0) {
+            feed.innerHTML = activities.map(act => `
+              <div class="activity-item">
+                <div class="activity-dot"></div>
+                <div>
+                  <div class="activity-text">${act.text}</div>
+                  <div class="activity-time">${act.time}</div>
+                </div>
+              </div>
+            `).join('');
+          }
+        }
+
+      } catch (err) {
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>
+
+

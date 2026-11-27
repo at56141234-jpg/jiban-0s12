@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Reviews — LightCraft Media</title>
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/navigation.css">
+  <link rel="stylesheet" href="./css/pages.css">
+  <link rel="stylesheet" href="./css/footer.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/skeleton.css">
+  <style>
+    /* Ratings Input */
+    .rating-input {
+      display: flex;
+      gap: 0.25rem;
+      font-size: 1.5rem;
+      margin-bottom: var(--space-sm);
+    }
+    .rating-star-btn {
+      color: rgba(107,63,160,0.15);
+      cursor: none;
+      transition: color 0.2s;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+    .rating-star-btn.active {
+      color: var(--lc-sparkle);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="nav scrolled">
+    <div class="nav-inner">
+      <a href="./index.html" class="nav-logo">
+        <img src="./assets/logo.jpg" alt="LightCraft Media Logo" class="nav-logo-img" style="height: 40px; width: auto; border-radius: 6px;">
+        <span class="nav-logo-text">LightCraft</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./about.html" class="nav-link">About</a>
+        <div class="mega-menu-trigger">
+          <a href="./services.html" class="nav-link">Services</a>
+          <div class="mega-menu">
+            <a href="./service-detail.html?service=interactive-design" class="mega-menu-item">
+              <div class="mega-menu-item-icon">✧</div>
+              <div class="mega-menu-item-text">
+                <h4>Interactive Design</h4>
+                <p>Bespoke 3D orbs & WebGL timelines.</p>
+              </div>
+            </a>
+            <a href="./service-detail.html?service=luxury-branding" class="mega-menu-item">
+              <div class="mega-menu-item-icon">✦</div>
+              <div class="mega-menu-item-text">
+                <h4>Luxury Branding</h4>
+                <p>Elegant layouts & style direction.</p>
+              </div>
+            </a>
+            <a href="./service-detail.html?service=cinematic-production" class="mega-menu-item">
+              <div class="mega-menu-item-icon">✷</div>
+              <div class="mega-menu-item-text">
+                <h4>Cinematic Production</h4>
+                <p>Motion graphic storytelling & rich audio.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        <a href="./portfolio.html" class="nav-link">Portfolio</a>
+        <a href="./reviews.html" class="nav-link active">Reviews</a>
+        <a href="./packages.html" class="nav-link">Packages</a>
+      </nav>
+      <a href="./inquiry.html" class="btn btn-primary btn-sm nav-cta">Start a Project →</a>
+      <button class="hamburger" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-menu">
+    <a href="./index.html" class="mobile-menu-link">Home</a>
+    <a href="./about.html" class="mobile-menu-link">About</a>
+    <a href="./services.html" class="mobile-menu-link">Services</a>
+    <a href="./portfolio.html" class="mobile-menu-link">Portfolio</a>
+    <a href="./reviews.html" class="mobile-menu-link">Reviews</a>
+    <a href="./packages.html" class="mobile-menu-link">Packages</a>
+    <a href="./inquiry.html" class="mobile-menu-link">Start a Project</a>
+  </div>
+
+  <div class="page-wrapper">
+    <main class="page-content">
+
+      <!-- Reviews Hero -->
+      <section class="page-hero">
+        <div class="container">
+          <span class="overline">OUR VERDICT</span>
+          <h1>Client Partnerships</h1>
+          <p>Read about the business impact and premium aesthetics crafted for our partners.</p>
+        </div>
+      </section>
+
+      <!-- Video / Audio Testimonials showcase -->
+      <section class="section">
+        <div class="container">
+          <h3 style="margin-bottom: var(--space-md);">Cinematic Testimonial</h3>
+          
+          <div style="position: relative; width: 100%; aspect-ratio: 16/9; background: var(--lc-dark); border-radius: var(--radius-lg); overflow: hidden; display: flex; align-items: center; justify-content: center;">
+            <div style="position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=1200&auto=format&fit=crop&q=80'); background-size: cover; background-position: center; opacity: 0.45; filter: grayscale(100%);"></div>
+            <div style="z-index: 2; text-align: center; color: white; padding: var(--space-md);">
+              <span class="overline" style="color: var(--lc-blush);">AUDIO STATEMENT</span>
+              <h2 style="font-family: var(--font-display); font-size: 2.2rem; margin-top: 0.5rem; margin-bottom: var(--space-lg); max-width: 600px; color: white;">"LightCraft transformed our brand posture within three weeks. Outstanding discipline."</h2>
+              <button id="play-statement-btn" class="btn btn-primary" style="margin: 0 auto;" aria-label="Play audio testimonial">Play Statement ▻</button>
+              <audio id="testimonial-audio" src="https://storage.googleapis.com/media-session/sintel/snow-fight.mp3" preload="none"></audio>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Written Grid -->
+      <section class="section section-alt">
+        <div class="container">
+          <h3 style="margin-bottom: var(--space-lg);">Written Partner Testimony</h3>
+          <div class="reviews-grid" id="reviews-grid-container">
+            <!-- Skeletons initially -->
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Submission Portal Form -->
+      <section class="section">
+        <div class="container" style="max-width: 650px;">
+          <div class="section-header text-center" style="text-align: center;">
+            <span class="overline">PARTNER OUTPOST</span>
+            <h2>Leave a Visual Testimony</h2>
+            <p>Collaborated with us? Share your verdict on the visual posturing and performance outcomes.</p>
+          </div>
+
+          <form class="card" id="testimonial-form" style="padding: var(--space-lg); border-color: rgba(107,63,160,0.06); margin-top: var(--space-xl);">
+            <input type="hidden" name="_subject" value="New Client Testimony - LightCraft Media">
+            <input type="hidden" name="_captcha" value="false">
+
+            <div class="form-group">
+              <label class="form-label">Client Name</label>
+              <input type="text" class="form-input" id="review-client-name" name="client_name" required placeholder="Alexander Grey">
+            </div>
+
+            <div class="split split-50-50">
+              <div class="form-group">
+                <label class="form-label">Client Role</label>
+                <input type="text" class="form-input" id="review-client-role" name="client_role" required placeholder="VP of Design">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Company Name</label>
+                <input type="text" class="form-input" id="review-company" name="company" required placeholder="Maison Luxury">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Star Rating</label>
+              <div class="rating-input" id="review-rating-stars">
+                <button type="button" class="rating-star-btn active" data-rating="1">★</button>
+                <button type="button" class="rating-star-btn active" data-rating="2">★</button>
+                <button type="button" class="rating-star-btn active" data-rating="3">★</button>
+                <button type="button" class="rating-star-btn active" data-rating="4">★</button>
+                <button type="button" class="rating-star-btn active" data-rating="5">★</button>
+              </div>
+              <input type="hidden" id="review-rating-value" name="rating" value="5">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Written Review</label>
+              <textarea class="form-input" id="review-content" name="review" rows="4" required placeholder="The experience was highly refined..."></textarea>
+            </div>
+
+            <div class="split split-50-50" style="align-items: center;">
+              <div class="form-group">
+                <label class="form-label">Outcome Metric (Optional)</label>
+                <input type="text" class="form-input" id="review-metric" name="metric" placeholder="+280% Conversion">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Metric Label (Optional)</label>
+                <input type="text" class="form-input" id="review-metric-label" name="metric_label" placeholder="Sign-up Duration">
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Submit Testimony →</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <p>© 2026 LightCraft Media. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script type="module">
+    import { initCustomCursor } from './js/cursor.js';
+    import { initFilmGrain } from './js/grain.js';
+    import { initRouter } from './js/router.js';
+    import { initNavigation } from './js/navigation.js';
+    import { loadReviewsPage } from './js/reviews.js';
+    import { initLiveEditor } from './js/live-edit.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initCustomCursor();
+      initFilmGrain();
+      initRouter();
+      initNavigation();
+      loadReviewsPage().then(() => {
+        initLiveEditor();
+      });
+    });
+  </script>
+</body>
+</html>
+

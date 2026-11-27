@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Details — LightCraft Media</title>
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/navigation.css">
+  <link rel="stylesheet" href="./css/pages.css">
+  <link rel="stylesheet" href="./css/footer.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/skeleton.css">
+  <style>
+    /* Details layout specific styles */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--space-xl);
+      margin-top: var(--space-xl);
+    }
+    .tools-list {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: var(--space-sm);
+    }
+    .accordion-item {
+      border-bottom: 1px solid rgba(107,63,160,0.08);
+      padding: var(--space-sm) 0;
+    }
+    .accordion-header {
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: none;
+      padding: 0.5rem 0;
+    }
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s var(--ease-out-expo), padding 0.35s var(--ease-out-expo);
+      color: var(--lc-ink-muted);
+      font-size: var(--text-sm);
+      line-height: 1.6;
+    }
+    .accordion-item.active .accordion-content {
+      max-height: 200px;
+      padding-top: var(--space-xs);
+    }
+    .accordion-icon {
+      transition: transform 0.3s;
+    }
+    .accordion-item.active .accordion-icon {
+      transform: rotate(45deg);
+    }
+    @media (max-width: 900px) {
+      .detail-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="nav scrolled">
+    <div class="nav-inner">
+      <a href="./index.html" class="nav-logo">
+        <img src="./assets/logo.jpg" alt="LightCraft Media Logo" class="nav-logo-img" style="height: 40px; width: auto; border-radius: 6px;">
+        <span class="nav-logo-text">LightCraft</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./about.html" class="nav-link">About</a>
+        <div class="mega-menu-trigger">
+          <a href="./services.html" class="nav-link active">Services</a>
+          <div class="mega-menu">
+            <a href="./service-detail.html?service=interactive-design" class="mega-menu-item">
+              <div class="mega-menu-item-icon">✧</div>
+              <div class="mega-menu-item-text">
+                <h4>Interactive Design</h4>
+                <p>Bespoke 3D orbs & WebGL timelines.</p>
+              </div>
+            </a>
+            <a href="./service-detail.html?service=luxury-branding" class="mega-menu-item">
+              <div class="mega-menu-item-icon">✦</div>
+              <div class="mega-menu-item-text">
+                <h4>Luxury Branding</h4>
+                <p>Elegant layouts & style direction.</p>
+              </div>
+            </a>
+            <a href="./service-detail.html?service=cinematic-production" class="mega-menu-item">
+              <div class="mega-menu-item-icon">✷</div>
+              <div class="mega-menu-item-text">
+                <h4>Cinematic Production</h4>
+                <p>Motion graphic storytelling & rich audio.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        <a href="./portfolio.html" class="nav-link">Portfolio</a>
+        <a href="./reviews.html" class="nav-link">Reviews</a>
+        <a href="./packages.html" class="nav-link">Packages</a>
+      </nav>
+      <a href="./inquiry.html" class="btn btn-primary btn-sm nav-cta">Start a Project →</a>
+      <button class="hamburger" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-menu">
+    <a href="./index.html" class="mobile-menu-link">Home</a>
+    <a href="./about.html" class="mobile-menu-link">About</a>
+    <a href="./services.html" class="mobile-menu-link">Services</a>
+    <a href="./portfolio.html" class="mobile-menu-link">Portfolio</a>
+    <a href="./reviews.html" class="mobile-menu-link">Reviews</a>
+    <a href="./packages.html" class="mobile-menu-link">Packages</a>
+    <a href="./inquiry.html" class="mobile-menu-link">Start a Project</a>
+  </div>
+
+  <div class="page-wrapper">
+    <main class="page-content">
+
+      <!-- Hero Details -->
+      <section class="page-hero">
+        <div class="container">
+          <span class="overline" id="serv-overline">SERVICE STRATEGY</span>
+          <h1 id="serv-title">Loading Details</h1>
+          <p id="serv-tagline" style="font-style: italic;"></p>
+        </div>
+      </section>
+
+      <!-- Details Content Grid -->
+      <section class="section">
+        <div class="container">
+          <div class="detail-grid">
+            
+            <!-- Main Content Area -->
+            <div>
+              <h3>Methodology & Approach</h3>
+              <p id="serv-long-description" style="line-height: 1.8; margin-top: 1rem; margin-bottom: var(--space-lg);"></p>
+              
+              <h3 style="margin-bottom: var(--space-md);">Strategic Milestones Process</h3>
+              <div class="process-steps" id="serv-process-container">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
+            <!-- Sidebar Details -->
+            <div>
+              <div class="card" style="padding: var(--space-md); margin-bottom: var(--space-md); border-color: rgba(107,63,160,0.06);">
+                <span class="overline" style="font-size: 10px;">OUTCOMES</span>
+                <h4 style="margin-top: 0.5rem; margin-bottom: 0.5rem;">Expected Deliverable</h4>
+                <p id="serv-expected-results" style="font-size: var(--text-sm); color: var(--lc-ink-muted); margin-bottom: 0;"></p>
+              </div>
+
+              <div class="card" style="padding: var(--space-md); border-color: rgba(107,63,160,0.06);">
+                <span class="overline" style="font-size: 10px;">STACK</span>
+                <h4 style="margin-top: 0.5rem; margin-bottom: 0.5rem;">Curation of Tools</h4>
+                <div class="tools-list" id="serv-tools-container">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="section section-alt">
+        <div class="container" style="max-width: 800px;">
+          <div class="section-header" style="text-align: center;">
+            <span class="overline">QUESTIONS & CLARITY</span>
+            <h2>Service FAQ</h2>
+          </div>
+          <div id="serv-faq-container" style="margin-top: var(--space-lg);">
+            <!-- Accordion FAQ list rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Call to Action -->
+      <section class="section text-center" style="text-align: center;">
+        <div class="container">
+          <h3>Ready to configure this capability?</h3>
+          <p style="margin-bottom: var(--space-md);">Let's tailor this strategy exactly to your product posture.</p>
+          <a id="serv-cta-btn" href="./inquiry.html" class="btn btn-primary">Customize Your Build →</a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <p>© 2026 LightCraft Media. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script type="module">
+    import { initCustomCursor } from './js/cursor.js';
+    import { initFilmGrain } from './js/grain.js';
+    import { initRouter } from './js/router.js';
+    import { initNavigation } from './js/navigation.js';
+    import { loadServiceDetail } from './js/service-detail.js';
+    import { initLiveEditor } from './js/live-edit.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initCustomCursor();
+      initFilmGrain();
+      initRouter();
+      initNavigation();
+      loadServiceDetail().then(() => {
+        initLiveEditor();
+      });
+    });
+  </script>
+</body>
+</html>
+

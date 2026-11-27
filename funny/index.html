@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LightCraft Media — Cinematic Luxury Production Agency</title>
+  <meta name="description" content="A premium digital agency platform for LightCraft Media. Creative, bespoke WebGL/3D, luxury branding, and motion design.">
+  
+  <!-- Premium fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Design System & Components -->
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/navigation.css">
+  <link rel="stylesheet" href="./css/hero.css">
+  <link rel="stylesheet" href="./css/sections.css">
+  <link rel="stylesheet" href="./css/footer.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/skeleton.css">
+
+  <!-- Native Import Map for zero-dependency local server support -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+
+</head>
+<body>
+
+  <!-- Mega Menu & Header -->
+  <header class="nav hero-mode">
+    <div class="nav-inner">
+      <a href="./index.html" class="nav-logo">
+        <img src="./assets/logo.jpg" alt="LightCraft Media Logo" class="nav-logo-img" style="height: 40px; width: auto; border-radius: 6px;">
+        <span class="nav-logo-text">LightCraft</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="./index.html" class="nav-link active">Home</a>
+        <a href="./about.html" class="nav-link">About</a>
+        <div class="mega-menu-trigger">
+          <a href="./services.html" class="nav-link">Services</a>
+          <div class="mega-menu">
+            <a href="./service-detail.html?service=interactive-design" class="mega-menu-item">
+              <div class="mega-menu-item-icon">✧</div>
+              <div class="mega-menu-item-text">
+                <h4>Interactive Design</h4>
+                <p>Bespoke 3D orbs & WebGL timelines.</p>
+              </div>
+            </a>
+            <a href="./service-detail.html?service=luxury-branding" class="mega-menu-item">
+              <div class="mega-menu-item-icon">✦</div>
+              <div class="mega-menu-item-text">
+                <h4>Luxury Branding</h4>
+                <p>Elegant layouts & style direction.</p>
+              </div>
+            </a>
+            <a href="./service-detail.html?service=cinematic-production" class="mega-menu-item">
+              <div class="mega-menu-item-icon">✷</div>
+              <div class="mega-menu-item-text">
+                <h4>Cinematic Production</h4>
+                <p>Motion graphic storytelling & rich audio.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        <a href="./portfolio.html" class="nav-link">Portfolio</a>
+        <a href="./reviews.html" class="nav-link">Reviews</a>
+        <a href="./packages.html" class="nav-link">Packages</a>
+      </nav>
+
+      <a href="./inquiry.html" class="btn btn-primary btn-sm nav-cta">
+        Start a Project <span class="btn-arrow">→</span>
+      </a>
+
+      <button class="hamburger" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-menu">
+    <a href="./index.html" class="mobile-menu-link">Home</a>
+    <a href="./about.html" class="mobile-menu-link">About</a>
+    <a href="./services.html" class="mobile-menu-link">Services</a>
+    <a href="./portfolio.html" class="mobile-menu-link">Portfolio</a>
+    <a href="./reviews.html" class="mobile-menu-link">Reviews</a>
+    <a href="./packages.html" class="mobile-menu-link">Packages</a>
+    <a href="./inquiry.html" class="mobile-menu-link">Start a Project</a>
+    
+    <div class="mobile-menu-social">
+      <a href="#" aria-label="Instagram">IG</a>
+      <a href="#" aria-label="LinkedIn">LI</a>
+      <a href="#" aria-label="Behance">BE</a>
+    </div>
+  </div>
+
+  <!-- Page Wrapper -->
+  <div class="page-wrapper">
+    <main>
+      
+      <!-- SCENE 1: HERO -->
+      <section class="hero" id="hero-section">
+        <!-- Ambient Drift Orbs -->
+        <div class="hero-ambient">
+          <div class="hero-ambient-orb hero-ambient-orb-1"></div>
+          <div class="hero-ambient-orb hero-ambient-orb-2"></div>
+          <div class="hero-ambient-orb hero-ambient-orb-3"></div>
+        </div>
+
+        <!-- Three.js Canvas mounting point -->
+        <div class="hero-canvas-container" id="webgl-canvas-container"></div>
+
+        <div class="hero-content">
+          <div class="hero-text">
+            <span class="hero-overline" id="hero-overline-node">LightCraft Media</span>
+            <h1 class="hero-headline" id="hero-headline-node">
+              We craft <span class="highlight">light</span> ideas.
+            </h1>
+            <p class="hero-subheadline" id="hero-subheadline-node">
+              A <span class="highlight">premium motion</span>, branding, and interactive production agency for <span class="highlight">luxury</span> marks.
+            </p>
+            <div class="hero-cta-group" id="hero-cta-node">
+              <a href="./inquiry.html" class="btn btn-primary" id="hero-cta-btn1-node">
+                Start Your Journey <span class="btn-arrow">→</span>
+              </a>
+              <a href="./portfolio.html" class="btn btn-secondary" id="hero-cta-btn2-node">
+                View Our Work
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Scroll Line -->
+        <div class="hero-scroll" id="hero-scroll-container">
+          <span class="hero-scroll-label" id="hero-scroll-label-node">SCROLL</span>
+          <div class="hero-scroll-line"></div>
+        </div>
+      </section>
+
+      <!-- SCENE 2: TRUST / STATS BAR -->
+      <section class="trust-section section">
+        <div class="container">
+          <div class="trust-stats">
+            <div class="trust-stat">
+              <div class="trust-stat-value" id="stat-projects">0</div>
+              <div class="trust-stat-label" id="trust-label1-node">Projects Completed</div>
+            </div>
+            <div class="trust-stat">
+              <div class="trust-stat-value" id="stat-clients">0</div>
+              <div class="trust-stat-label" id="trust-label2-node">Happy Clients</div>
+            </div>
+            <div class="trust-stat">
+              <div class="trust-stat-value" id="stat-years">0</div>
+              <div class="trust-stat-label" id="trust-label3-node">Years of Craft</div>
+            </div>
+          </div>
+
+          <!-- Promotional Text Marquee -->
+          <div class="marquee-container">
+            <div class="marquee-track" id="client-marquee-track">
+              <!-- Rendered dynamically via js/homepage.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 3: SERVICES GLIMPSE -->
+      <section class="services-scroll-section section" id="pinned-services-section">
+        <div class="container-wide">
+          <div class="section-header">
+            <span class="overline" id="services-overline-node">Capabilities</span>
+            <h2 id="services-title-node">Our Curation of <span class="highlight">Services</span></h2>
+            <p id="services-desc-node">Mathematical proportions, custom <span class="highlight">interactive engines</span>, and cinematic storytelling.</p>
+          </div>
+          <div class="services-scroll-inner" id="services-horizontal-track">
+            <!-- Rendered dynamically via js/homepage.js -->
+          </div>
+          <div class="services-progress">
+            <div class="services-progress-fill" id="horizontal-progress-bar"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 4: CEO SPOTLIGHT -->
+      <section class="ceo-section section">
+        <div class="container">
+          <div class="split split-55-45">
+            <div class="ceo-image-container reveal">
+              <img id="ceo-spotlight-image" src="" alt="Anish Thapa Chhetri">
+            </div>
+            <div class="ceo-details reveal reveal-delay-2">
+              <span class="overline" id="ceo-spotlight-title">FOUNDER'S VISION</span>
+              <h2 id="ceo-spotlight-name">Anish Thapa Chhetri</h2>
+              <p id="ceo-spotlight-bio"></p>
+              <div class="ceo-beliefs" id="ceo-beliefs-container">
+                <!-- Rendered dynamically -->
+              </div>
+              <a href="./about.html" class="btn btn-secondary" id="ceo-btn-node" style="margin-top: var(--space-lg);">
+                Read the Full Story
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 5: SIGNATURE STORY (Handwritten reveal on scroll) -->
+      <section class="signature-section section" id="signature-section">
+        <div class="container">
+          <div class="signature-content">
+            <div class="signature-lines" id="signature-lines-container">
+              <!-- Lines rendered dynamically and animated word-by-word as handwriting -->
+            </div>
+            <div class="signature-name" id="signature-name">
+              — Bibek Pradhan
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 6: TEAM TEASER -->
+      <section class="team-teaser-section section">
+        <div class="container">
+          <div class="section-header">
+            <span class="overline" id="team-overline-node">Our Specialists</span>
+            <h2 id="team-title-node">The Creators Behind the Light</h2>
+            <p id="team-desc-node">A global team of artists, physical-motion creators, and performance frontend developers.</p>
+          </div>
+          <div class="team-portraits" id="team-portraits-container">
+            <!-- Rendered dynamically -->
+          </div>
+          <div style="margin-top: var(--space-lg);">
+            <a href="./team.html" class="btn btn-secondary" id="team-btn-node">Meet the Whole Collective</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 7: FEATURED REVIEW -->
+      <section class="review-section section">
+        <div class="container">
+          <div class="review-featured" id="featured-review-container">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 8: PORTFOLIO TEASER -->
+      <section class="portfolio-teaser-section section">
+        <div class="container">
+          <div class="section-header">
+            <span class="overline" id="portfolio-overline-node">Showcase</span>
+            <h2 id="portfolio-title-node">Select Commissions</h2>
+            <p id="portfolio-desc-node">A glimpse into our visual artifacts designed for high-calibre digital products.</p>
+          </div>
+          <div class="portfolio-teaser-grid" id="portfolio-teaser-container">
+            <!-- Rendered dynamically -->
+          </div>
+          <div class="text-center" style="text-align: center; margin-top: var(--space-xl);">
+            <a href="./portfolio.html" class="btn btn-primary" id="portfolio-btn-node">
+              Enter The Gallery <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 9: PACKAGES PREVIEW -->
+      <section class="packages-preview-section section">
+        <div class="container">
+          <div class="section-header">
+            <span class="overline" id="packages-overline-node">Collaborations</span>
+            <h2 id="packages-title-node">Select Your Path</h2>
+            <p id="packages-desc-node">Transparent structures mapped to premium expectations. Choose a blueprint to begin.</p>
+          </div>
+          <div class="packages-grid" id="packages-preview-container">
+            <!-- Rendered dynamically -->
+          </div>
+          <div class="text-center" style="text-align: center; margin-top: var(--space-xl);">
+            <a href="./packages.html" class="btn btn-secondary" id="packages-btn-node">View Detailed Deliverables & Add-ons</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 10: FINAL CTA -->
+      <section class="cta-section section section-dark">
+        <div class="container">
+          <div class="cta-content reveal">
+            <h2 class="cta-headline" id="cta-headline-node">Are you ready to craft your <span class="highlight">light</span>?</h2>
+            <p class="cta-subline" id="cta-subline-node">Partner with us to create a digital legacy that sets a new <span class="highlight">industry standard</span>.</p>
+            <a href="./inquiry.html" class="btn btn-primary btn-lg" id="cta-btn-node">
+              Begin Collaboration <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        
+        <div class="footer-brand">
+          <h2 class="footer-wordmark">LightCraft</h2>
+          <p class="footer-tagline" id="footer-tagline-node">We craft light ideas.</p>
+          <div class="footer-divider"></div>
+        </div>
+
+        <div class="footer-grid">
+          <div>
+            <h4 class="footer-col-title">About</h4>
+            <p class="footer-description" id="footer-description-node">
+              LightCraft Media is a luxury creative agency and interactive studio crafting digital legacies.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="footer-social-link" aria-label="Instagram">IG</a>
+              <a href="#" class="footer-social-link" aria-label="LinkedIn">LI</a>
+              <a href="#" class="footer-social-link" aria-label="Behance">BE</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-col-title">Navigation</h4>
+            <a href="./index.html" class="footer-link">Home</a>
+            <a href="./about.html" class="footer-link">About Us</a>
+            <a href="./services.html" class="footer-link">Our Services</a>
+            <a href="./portfolio.html" class="footer-link">Portfolio Showcase</a>
+            <a href="./packages.html" class="footer-link">Engagement Packages</a>
+          </div>
+          <div>
+            <h4 class="footer-col-title">Services</h4>
+            <a href="./service-detail.html?service=interactive-design" class="footer-link">Interactive Design</a>
+            <a href="./service-detail.html?service=luxury-branding" class="footer-link">Luxury Branding</a>
+            <a href="./service-detail.html?service=cinematic-production" class="footer-link">Cinematic Production</a>
+          </div>
+          <div>
+            <h4 class="footer-col-title">Contact</h4>
+            <div class="footer-contact-item">
+              <span class="footer-contact-icon">✉</span>
+              <span id="footer-email-node">hello@lightcraft.media</span>
+            </div>
+            <div class="footer-contact-item">
+              <span class="footer-contact-icon">☎</span>
+              <span id="footer-phone-node">+1 (800) 555-0199</span>
+            </div>
+            <div class="footer-contact-item">
+              <span class="footer-contact-icon">⚲</span>
+              <span id="footer-address-node">100 Studio Way, Suite 400, New York, NY</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 LightCraft Media. All rights reserved.</p>
+          <div class="footer-bottom-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a><a href="./admin/login.html" style="opacity:0.5; margin-left:1rem;">Admin Portal</a>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Supabase SDK (loaded before modules so window.supabase is available) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+  <!-- GSAP Animation Library + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  
+  <!-- Main Application Initialization script -->
+  <script type="module">
+    import { initCustomCursor } from './js/cursor.js';
+    import { initFilmGrain } from './js/grain.js';
+    import { initRouter } from './js/router.js';
+    import { initNavigation } from './js/navigation.js';
+    import { initThreeOrb } from './js/orb.js';
+    import { loadHomepageData } from './js/homepage.js';
+    import { initScrollAnimations } from './js/animations.js';
+    import { initLiveEditor } from './js/live-edit.js';
+    
+    // Core Initializer
+    document.addEventListener('DOMContentLoaded', () => {
+      initCustomCursor();
+      initFilmGrain();
+      initRouter();
+      initNavigation();
+      
+      // Load homepage data from Supabase/Mock, then run GSAP animations & Three.js Hero Orb
+      loadHomepageData().then(() => {
+        initThreeOrb();
+        initScrollAnimations();
+        initLiveEditor();
+      });
+    });
+  </script>
+</body>
+</html>

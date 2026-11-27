@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — LightCraft Media</title>
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/navigation.css">
+  <link rel="stylesheet" href="./css/pages.css">
+  <link rel="stylesheet" href="./css/footer.css">
+  <link rel="stylesheet" href="./css/animations.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="nav scrolled">
+    <div class="nav-inner">
+      <a href="./index.html" class="nav-logo">
+        <img src="./assets/logo.jpg" alt="LightCraft Media Logo" class="nav-logo-img" style="height: 40px; width: auto; border-radius: 6px;">
+        <span class="nav-logo-text">LightCraft</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./about.html" class="nav-link active">About</a>
+        <div class="mega-menu-trigger">
+          <a href="./services.html" class="nav-link">Services</a>
+          <div class="mega-menu">
+            <a href="./service-detail.html?service=interactive-design" class="mega-menu-item">
+              <div class="mega-menu-item-icon">✧</div>
+              <div class="mega-menu-item-text">
+                <h4>Interactive Design</h4>
+                <p>Bespoke 3D orbs & WebGL timelines.</p>
+              </div>
+            </a>
+            <a href="./service-detail.html?service=luxury-branding" class="mega-menu-item">
+              <div class="mega-menu-item-icon">✦</div>
+              <div class="mega-menu-item-text">
+                <h4>Luxury Branding</h4>
+                <p>Elegant layouts & style direction.</p>
+              </div>
+            </a>
+            <a href="./service-detail.html?service=cinematic-production" class="mega-menu-item">
+              <div class="mega-menu-item-icon">✷</div>
+              <div class="mega-menu-item-text">
+                <h4>Cinematic Production</h4>
+                <p>Motion graphic storytelling & rich audio.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        <a href="./portfolio.html" class="nav-link">Portfolio</a>
+        <a href="./reviews.html" class="nav-link">Reviews</a>
+        <a href="./packages.html" class="nav-link">Packages</a>
+      </nav>
+      <a href="./inquiry.html" class="btn btn-primary btn-sm nav-cta">Start a Project →</a>
+      <button class="hamburger" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-menu">
+    <a href="./index.html" class="mobile-menu-link">Home</a>
+    <a href="./about.html" class="mobile-menu-link">About</a>
+    <a href="./services.html" class="mobile-menu-link">Services</a>
+    <a href="./portfolio.html" class="mobile-menu-link">Portfolio</a>
+    <a href="./reviews.html" class="mobile-menu-link">Reviews</a>
+    <a href="./packages.html" class="mobile-menu-link">Packages</a>
+    <a href="./inquiry.html" class="mobile-menu-link">Start a Project</a>
+  </div>
+
+  <div class="page-wrapper">
+    <main class="page-content">
+
+      <!-- About Hero -->
+      <section class="page-hero">
+        <div class="container">
+          <span class="overline" id="about-hero-overline">OUR ORIGIN</span>
+          <h1 id="about-hero-title">Shaping Digital Reflections</h1>
+          <p id="about-hero-desc">We exist to lift digital products to physical-feeling craftsmanship.</p>
+        </div>
+      </section>
+
+      <!-- Origin Blocks (Alternating) -->
+      <section class="section">
+        <div class="container">
+          <div class="about-origin-block reveal">
+            <div class="about-origin-image">
+              <img id="about-origin1-image" src="https://images.unsplash.com/photo-1542744094-3a31f103e35f?w=800&auto=format&fit=crop&q=80" alt="Studio design session">
+            </div>
+            <div>
+              <h3 id="about-origin1-title">How it Started</h3>
+              <p id="about-origin1-text">LightCraft was founded on the belief that luxury marks deserve more than grid frameworks and generic transitions. We began as a small boutique of custom motion writers.</p>
+            </div>
+          </div>
+
+          <div class="about-origin-block reveal">
+            <div class="about-origin-image">
+              <img id="about-origin2-image" src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&auto=format&fit=crop&q=80" alt="WebGL Development">
+            </div>
+            <div>
+              <h3 id="about-origin2-title">How we Grow</h3>
+              <p id="about-origin2-text">Today, we are a full team of design engineers, brand designers, and creative directors building responsive ecosystems for clients worldwide.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mission & Vision -->
+      <section class="section section-alt">
+        <div class="container about-mission-vision">
+          <div class="about-mission">
+            <span class="overline" style="color: var(--lc-plum);">THE MISSION</span>
+            <h3 id="about-mission-heading" style="margin: 1rem 0; font-size: 2rem;">To sculpt memories in pixels.</h3>
+            <p id="about-mission-text" class="word-highlight-block" style="font-size: 1.2rem; line-height: 1.6;">We craft systems that retain attention, engage visual senses, and command value.</p>
+          </div>
+          <div class="about-vision">
+            <span class="overline" style="color: var(--lc-plum);">THE VISION</span>
+            <h3 id="about-vision-heading" style="margin: 1rem 0; font-size: 2rem;">To lead the digital luxury space.</h3>
+            <p id="about-vision-text" class="word-highlight-block" style="font-size: 1.2rem; line-height: 1.6;">Creating a future where interactive technology mimics physical premium craftsmanship.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Values -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="overline">OUR ANCHORS</span>
+            <h2>Core Beliefs</h2>
+          </div>
+          <div class="values-grid" id="about-values-container">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Timeline/Milestones -->
+      <section class="section section-alt">
+        <div class="container" style="max-width: 800px;">
+          <div class="section-header" style="text-align: center;">
+            <span class="overline">THE TIMELINE</span>
+            <h2>Agency Evolution</h2>
+          </div>
+          <div class="milestones-timeline" id="about-milestones-container">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Culture Gallery -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="overline">OUR HABITAT</span>
+            <h2>Studio Culture</h2>
+          </div>
+          <div class="culture-grid" id="about-culture-container">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <p>© 2026 LightCraft Media. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script type="module">
+    import { initCustomCursor } from './js/cursor.js';
+    import { initFilmGrain } from './js/grain.js';
+    import { initRouter } from './js/router.js';
+    import { initNavigation } from './js/navigation.js';
+    import { loadAboutData } from './js/about.js';
+    import { initLiveEditor } from './js/live-edit.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initCustomCursor();
+      initFilmGrain();
+      initRouter();
+      initNavigation();
+      loadAboutData().then(() => {
+        initLiveEditor();
+      });
+    });
+  </script>
+</body>
+</html>
+

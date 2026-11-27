@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Library — LightCraft OS</title>
+  <link rel="stylesheet" href="../css/admin.css">
+  <style>
+    /* Media specific styles */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .media-card {
+      background-color: var(--cms-surface);
+      border: 1px solid var(--cms-border);
+      border-radius: var(--cms-radius-md);
+      overflow: hidden;
+      position: relative;
+      transition: all 0.2s;
+    }
+    .media-card:hover {
+      border-color: var(--cms-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .media-preview {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      background-color: #000;
+      display: block;
+    }
+    .media-info {
+      padding: 1rem;
+    }
+    .media-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 0.5rem;
+    }
+    .media-meta {
+      font-size: 0.75rem;
+      color: var(--cms-text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .media-actions {
+      display: flex;
+      gap: 0.5rem;
+      padding: 0 1rem 1rem 1rem;
+    }
+    .copy-toast {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      background: var(--cms-success);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--cms-radius-sm);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .media-card.copied .copy-toast {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="card-header" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
+      <h3 class="card-title">Upload Assets</h3>
+    </div>
+    <div style="padding-top: 1rem;">
+      <div class="upload-zone" id="media-upload-zone">
+        <div style="font-size: 2rem; color: var(--cms-primary); margin-bottom: 1rem;">⌺</div>
+        <h4>Drag images/videos here or click to browse</h4>
+        <p style="font-size: 0.85rem; color: var(--cms-text-muted); margin-top: 0.5rem;">PNG, JPG, SVG, WebP, MP4 up to 50MB</p>
+        <input type="file" id="media-file-input" style="display: none;" multiple accept="image/*,video/mp4,video/webm">
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem;">
+    <h3 style="margin: 0;">Media Library</h3>
+    <input type="text" class="form-input" id="search-media" placeholder="Search files..." style="max-width: 300px;">
+  </div>
+
+  <!-- Media cards grid -->
+  <div class="media-grid" id="media-library-grid">
+    <!-- Rendered dynamically -->
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script type="module" src="./media.js"></script>
+</body>
+</html>
+

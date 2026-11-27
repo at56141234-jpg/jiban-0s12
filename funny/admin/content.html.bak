@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMS Management — LightCraft OS</title>
+  <link rel="stylesheet" href="../css/variables.css">
+      <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+
+  <!-- CMS Tabs navigation -->
+  <div class="cms-tabs" id="cms-tabs-nav">
+    <button class="cms-tab-btn active" data-target="panel-global">Global & Footer</button>
+    <button class="cms-tab-btn" data-target="panel-home">Home Page</button>
+    <button class="cms-tab-btn" data-target="panel-about">About Page</button>
+    <button class="cms-tab-btn" data-target="panel-pages">Other Pages</button>
+    <button class="cms-tab-btn" data-target="panel-ceo">CEO Spotlight</button>
+    <button class="cms-tab-btn" data-target="panel-team">Team Collective</button>
+    <button class="cms-tab-btn" data-target="panel-services">Services</button>
+    <button class="cms-tab-btn" data-target="panel-portfolio">Portfolio Commissions</button>
+    <button class="cms-tab-btn" data-target="panel-packages">Packages & Addons</button>
+    <button class="cms-tab-btn" data-target="panel-testimonials">Testimonials</button>
+  </div>
+
+  <!-- PANELS -->
+
+  <!-- 1. Global & Footer -->
+  <div class="cms-panel active" id="panel-global">
+    <div class="section-header">
+      <h3>Global Website Information</h3>
+      <button class="btn btn-primary btn-sm" id="btn-save-global">Save Global Settings</button>
+    </div>
+    
+    <div class="accordion active">
+      <div class="accordion-header">
+        <span>Agency Identity & Contact</span>
+        <span class="accordion-icon">▼</span>
+      </div>
+      <div class="accordion-content">
+        <form id="form-global">
+          <div class="split split-50-50">
+            <div class="form-group">
+              <label class="form-label">Agency Name</label>
+              <input type="text" class="form-input" id="g-agency_name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Contact Email</label>
+              <input type="email" class="form-input" id="g-contact_email">
+            </div>
+          </div>
+          <div class="split split-50-50">
+            <div class="form-group">
+              <label class="form-label">Contact Phone</label>
+              <input type="text" class="form-input" id="g-contact_phone">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Physical Address</label>
+              <input type="text" class="form-input" id="g-address">
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">
+        <span>Social Media Links</span>
+        <span class="accordion-icon">▼</span>
+      </div>
+      <div class="accordion-content">
+        <div class="form-group">
+          <label class="form-label">Instagram URL</label>
+          <input type="text" class="form-input" id="g-social_instagram">
+        </div>
+        <div class="form-group">
+          <label class="form-label">LinkedIn URL</label>
+          <input type="text" class="form-input" id="g-social_linkedin">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Behance URL</label>
+          <input type="text" class="form-input" id="g-social_behance">
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">
+        <span>Footer Details</span>
+        <span class="accordion-icon">▼</span>
+      </div>
+      <div class="accordion-content">
+        <div class="form-group">
+          <label class="form-label">Footer Tagline</label>
+          <input type="text" class="form-input" id="g-footer_tagline">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Footer Description</label>
+          <textarea class="form-input" id="g-footer_description" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Copyright Text</label>
+          <input type="text" class="form-input" id="g-copyright_text">
+        </div>
+      </div>
+    </div>
+    
+    <div class="accordion">
+      <div class="accordion-header">
+        <span>Meta Titles & SEO</span>
+        <span class="accordion-icon">▼</span>
+      </div>
+      <div class="accordion-content">
+        <div class="form-group">
+          <label class="form-label">Global Meta Description</label>
+          <textarea class="form-input" id="g-meta_description" rows="2"></textarea>
+        </div>
+        <div class="split split-50-50">
+          <div class="form-group"><label class="form-label">Home Title</label><input type="text" class="form-input" id="g-meta_title_home"></div>
+          <div class="form-group"><label class="form-label">About Title</label><input type="text" class="form-input" id="g-meta_title_about"></div>
+          <div class="form-group"><label class="form-label">Services Title</label><input type="text" class="form-input" id="g-meta_title_services"></div>
+          <div class="form-group"><label class="form-label">Portfolio Title</label><input type="text" class="form-input" id="g-meta_title_portfolio"></div>
+          <div class="form-group"><label class="form-label">Reviews Title</label><input type="text" class="form-input" id="g-meta_title_reviews"></div>
+          <div class="form-group"><label class="form-label">Packages Title</label><input type="text" class="form-input" id="g-meta_title_packages"></div>
+          <div class="form-group"><label class="form-label">Team Title</label><input type="text" class="form-input" id="g-meta_title_team"></div>
+          <div class="form-group"><label class="form-label">Inquiry Title</label><input type="text" class="form-input" id="g-meta_title_inquiry"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Home Page -->
+  <div class="cms-panel" id="panel-home">
+    <div class="section-header">
+      <h3>Home Page Content</h3>
+      <button class="btn btn-primary btn-sm" id="btn-save-home">Save Home Content</button>
+    </div>
+    
+    <div class="accordion active">
+      <div class="accordion-header"><span>Hero Section</span><span class="accordion-icon">▼</span></div>
+      <div class="accordion-content">
+        <div class="form-group"><label class="form-label">Overline</label><input type="text" class="form-input" id="h-hero_overline"></div>
+        <div class="form-group"><label class="form-label">Headline (HTML allowed)</label><input type="text" class="form-input" id="h-hero_headline"></div>
+        <div class="form-group"><label class="form-label">Subheadline (HTML allowed)</label><textarea class="form-input" id="h-hero_subheadline" rows="2"></textarea></div>
+        <div class="split split-50-50">
+          <div class="form-group"><label class="form-label">Primary Button Text</label><input type="text" class="form-input" id="h-hero_btn1_text"></div>
+          <div class="form-group"><label class="form-label">Primary Button Link</label><input type="text" class="form-input" id="h-hero_btn1_link"></div>
+          <div class="form-group"><label class="form-label">Secondary Button Text</label><input type="text" class="form-input" id="h-hero_btn2_text"></div>
+          <div class="form-group"><label class="form-label">Secondary Button Link</label><input type="text" class="form-input" id="h-hero_btn2_link"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Scroll Label</label><input type="text" class="form-input" id="h-hero_scroll_label"></div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header"><span>Trust Stats & Marquee</span><span class="accordion-icon">▼</span></div>
+      <div class="accordion-content">
+        <div class="split split-50-50">
+          <div class="form-group">
+            <label class="form-label">Stat 1 Value</label>
+            <div style="display:flex;gap:0.5rem;"><input type="text" class="form-input" id="h-stat1_value" style="flex:2;"><input type="text" class="form-input" id="h-stat1_suffix" placeholder="Suffix (+)" style="flex:1;"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Stat 1 Label</label><input type="text" class="form-input" id="h-stat1_label"></div>
+          
+          <div class="form-group">
+            <label class="form-label">Stat 2 Value</label>
+            <div style="display:flex;gap:0.5rem;"><input type="text" class="form-input" id="h-stat2_value" style="flex:2;"><input type="text" class="form-input" id="h-stat2_suffix" placeholder="Suffix (+)" style="flex:1;"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Stat 2 Label</label><input type="text" class="form-input" id="h-stat2_label"></div>
+          
+          <div class="form-group">
+            <label class="form-label">Stat 3 Value</label>
+            <div style="display:flex;gap:0.5rem;"><input type="text" class="form-input" id="h-stat3_value" style="flex:2;"><input type="text" class="form-input" id="h-stat3_suffix" placeholder="Suffix (+)" style="flex:1;"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Stat 3 Label</label><input type="text" class="form-input" id="h-stat3_label"></div>
+        </div>
+        
+        <div class="form-group" style="margin-top: 1.5rem;">
+          <label class="form-label">Marquee Promotional Texts</label>
+          <div id="h-marquee-editor" class="list-editor"></div>
+          <button class="btn-add-list-item" onclick="addListItem('h-marquee-editor', '')">+ Add Marquee Item</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header"><span>Signature CEO Hand-written Lines</span><span class="accordion-icon">▼</span></div>
+      <div class="accordion-content">
+        <div class="form-group">
+          <label class="form-label">Signature Lines</label>
+          <div id="h-signature-editor" class="list-editor"></div>
+          <button class="btn-add-list-item" onclick="addListItem('h-signature-editor', '')">+ Add Line</button>
+        </div>
+        <div class="form-group" style="margin-top:1rem;">
+          <label class="form-label">CEO Button Text</label>
+          <input type="text" class="form-input" id="h-ceo_btn_text">
+        </div>
+      </div>
+    </div>
+    
+    <div class="accordion">
+      <div class="accordion-header"><span>Section Headers (Services, Team, Portfolio, Packages, CTA)</span><span class="accordion-icon">▼</span></div>
+      <div class="accordion-content">
+        <h4 style="margin-bottom:0.5rem; color:var(--lc-plum);">Services</h4>
+        <div class="form-group"><label class="form-label">Overline</label><input type="text" class="form-input" id="h-services_overline"></div>
+        <div class="form-group"><label class="form-label">Title</label><input type="text" class="form-input" id="h-services_title"></div>
+        <div class="form-group"><label class="form-label">Description</label><textarea class="form-input" id="h-services_desc" rows="2"></textarea></div>
+        
+        <h4 style="margin:1.5rem 0 0.5rem 0; color:var(--lc-plum);">Team</h4>
+        <div class="form-group"><label class="form-label">Overline</label><input type="text" class="form-input" id="h-team_overline"></div>
+        <div class="form-group"><label class="form-label">Title</label><input type="text" class="form-input" id="h-team_title"></div>
+        <div class="form-group"><label class="form-label">Description</label><textarea class="form-input" id="h-team_desc" rows="2"></textarea></div>
+        <div class="form-group"><label class="form-label">Button</label><input type="text" class="form-input" id="h-team_btn_text"></div>
+        
+        <h4 style="margin:1.5rem 0 0.5rem 0; color:var(--lc-plum);">Portfolio</h4>
+        <div class="form-group"><label class="form-label">Overline</label><input type="text" class="form-input" id="h-portfolio_overline"></div>
+        <div class="form-group"><label class="form-label">Title</label><input type="text" class="form-input" id="h-portfolio_title"></div>
+        <div class="form-group"><label class="form-label">Description</label><textarea class="form-input" id="h-portfolio_desc" rows="2"></textarea></div>
+        <div class="form-group"><label class="form-label">Button</label><input type="text" class="form-input" id="h-portfolio_btn_text"></div>
+
+        <h4 style="margin:1.5rem 0 0.5rem 0; color:var(--lc-plum);">Packages</h4>
+        <div class="form-group"><label class="form-label">Overline</label><input type="text" class="form-input" id="h-packages_overline"></div>
+        <div class="form-group"><label class="form-label">Title</label><input type="text" class="form-input" id="h-packages_title"></div>
+        <div class="form-group"><label class="form-label">Description</label><textarea class="form-input" id="h-packages_desc" rows="2"></textarea></div>
+        <div class="form-group"><label class="form-label">Button</label><input type="text" class="form-input" id="h-packages_btn_text"></div>
+        
+        <h4 style="margin:1.5rem 0 0.5rem 0; color:var(--lc-plum);">Final CTA</h4>
+        <div class="form-group"><label class="form-label">Headline</label><input type="text" class="form-input" id="h-cta_headline"></div>
+        <div class="form-group"><label class="form-label">Subheadline</label><textarea class="form-input" id="h-cta_subline" rows="2"></textarea></div>
+        <div class="form-group"><label class="form-label">Button</label><input type="text" class="form-input" id="h-cta_btn_text"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. About Page -->
+  <div class="cms-panel" id="panel-about">
+    <div class="section-header">
+      <h3>About Page Content</h3>
+      <button class="btn btn-primary btn-sm" id="btn-save-about">Save About Content</button>
+    </div>
+    
+    <div class="accordion">
+      <div class="accordion-header"><span>Hero Section</span><span class="accordion-icon">▼</span></div>
+      <div class="accordion-content">
+        <div class="form-group"><label class="form-label">Overline</label><input type="text" class="form-input" id="a-hero_overline"></div>
+        <div class="form-group"><label class="form-label">Title</label><input type="text" class="form-input" id="a-hero_title"></div>
+        <div class="form-group"><label class="form-label">Description</label><textarea class="form-input" id="a-hero_desc" rows="2"></textarea></div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header"><span>Origin Stories</span><span class="accordion-icon">▼</span></div>
+      <div class="accordion-content">
+        <div class="split split-50-50">
+          <div>
+            <h4 style="margin-bottom:0.5rem; color:var(--lc-plum);">Story 1</h4>
+            <div class="form-group"><label class="form-label">Title</label><input type="text" class="form-input" id="a-origin1_title"></div>
+            <div class="form-group"><label class="form-label">Text</label><textarea class="form-input" id="a-origin1_text" rows="3"></textarea></div>
+            <div class="form-group">
+              <label class="form-label">Image URL</label>
+              <input type="text" class="form-input" id="a-origin1_image" oninput="updatePreview(this, 'a-origin1_preview')">
+              <img id="a-origin1_preview" class="img-preview-thumb">
+            </div>
+          </div>
+          <div>
+            <h4 style="margin-bottom:0.5rem; color:var(--lc-plum);">Story 2</h4>
+            <div class="form-group"><label class="form-label">Title</label><input type="text" class="form-input" id="a-origin2_title"></div>
+            <div class="form-group"><label class="form-label">Text</label><textarea class="form-input" id="a-origin2_text" rows="3"></textarea></div>
+            <div class="form-group">
+              <label class="form-label">Image URL</label>
+              <input type="text" class="form-input" id="a-origin2_image" oninput="updatePreview(this, 'a-origin2_preview')">
+              <img id="a-origin2_preview" class="img-preview-thumb">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header"><span>Mission & Vision</span><span class="accordion-icon">▼</span></div>
+      <div class="accordion-content">
+        <div class="split split-50-50">
+          <div>
+            <h4 style="margin-bottom:0.5rem; color:var(--lc-plum);">Mission</h4>
+            <div class="form-group"><label class="form-label">Heading</label><input type="text" class="form-input" id="a-mission_heading"></div>
+            <div class="form-group"><label class="form-label">Text</label><textarea class="form-input" id="a-mission_text" rows="3"></textarea></div>
+          </div>
+          <div>
+            <h4 style="margin-bottom:0.5rem; color:var(--lc-plum);">Vision</h4>
+            <div class="form-group"><label class="form-label">Heading</label><input type="text" class="form-input" id="a-vision_heading"></div>
+            <div class="form-group"><label class="form-label">Text</label><textarea class="form-input" id="a-vision_text" rows="3"></textarea></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header"><span>Values, Milestones, Culture Gallery</span><span class="accordion-icon">▼</span></div>
+      <div class="accordion-content">
+        <div class="form-group">
+          <label class="form-label">Core Values (JSON Array: [{"icon":"", "name":"", "description":""}])</label>
+          <textarea class="form-input" id="a-values" rows="5"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Milestones (JSON Array: [{"year":"", "title":"", "description":""}])</label>
+          <textarea class="form-input" id="a-milestones" rows="5"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Culture Gallery (JSON Array: [{"img":"", "title":"", "desc":""}])</label>
+          <textarea class="form-input" id="a-culture_gallery" rows="5"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Other Pages Heroes -->
+  <div class="cms-panel" id="panel-pages">
+    <div class="section-header">
+      <h3>Inner Page Heroes</h3>
+      <button class="btn btn-primary btn-sm" id="btn-save-pages">Save Page Heroes</button>
+    </div>
+    
+    <div class="accordion active">
+      <div class="accordion-header"><span>Services Page Hero</span><span class="accordion-icon">▼</span></div>
+      <div class="accordion-content">
+        <div class="form-group"><label class="form-label">Overline</label><input type="text" class="form-input" id="p-services_hero_overline"></div>
+        <div class="form-group"><label class="form-label">Title</label><input type="text" class="form-input" id="p-services_hero_title"></div>
+        <div class="form-group"><label class="form-label">Description</label><textarea class="form-input" id="p-services_hero_desc" rows="2"></textarea></div>
+      </div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header"><span>Portfolio Page Hero</span><span class="accordion-icon">▼</span></div>
+      <div class="accordion-content">
+        <div class="form-group"><label class="form-label">Overline</label><input type="text" class="form-input" id="p-portfolio_hero_overline"></div>
+        <div class="form-group"><label class="form-label">Title</label><input type="text" class="form-input" id="p-portfolio_hero_title"></div>
+        <div class="form-group"><label class="form-label">Description</label><textarea class="form-input" id="p-portfolio_hero_desc" rows="2"></textarea></div>
+      </div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header"><span>Reviews Page Hero</span><span class="accordion-icon">▼</span></div>
+      <div class="accordion-content">
+        <div class="form-group"><label class="form-label">Overline</label><input type="text" class="form-input" id="p-reviews_hero_overline"></div>
+        <div class="form-group"><label class="form-label">Title</label><input type="text" class="form-input" id="p-reviews_hero_title"></div>
+        <div class="form-group"><label class="form-label">Description</label><textarea class="form-input" id="p-reviews_hero_desc" rows="2"></textarea></div>
+        <div class="form-group"><label class="form-label">Cinematic Quote</label><input type="text" class="form-input" id="p-reviews_cinematic_quote"></div>
+      </div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header"><span>Packages Page Hero</span><span class="accordion-icon">▼</span></div>
+      <div class="accordion-content">
+        <div class="form-group"><label class="form-label">Overline</label><input type="text" class="form-input" id="p-packages_hero_overline"></div>
+        <div class="form-group"><label class="form-label">Title</label><input type="text" class="form-input" id="p-packages_hero_title"></div>
+        <div class="form-group"><label class="form-label">Description</label><textarea class="form-input" id="p-packages_hero_desc" rows="2"></textarea></div>
+      </div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header"><span>Team Page Hero</span><span class="accordion-icon">▼</span></div>
+      <div class="accordion-content">
+        <div class="form-group"><label class="form-label">Overline</label><input type="text" class="form-input" id="p-team_hero_overline"></div>
+        <div class="form-group"><label class="form-label">Title</label><input type="text" class="form-input" id="p-team_hero_title"></div>
+        <div class="form-group"><label class="form-label">Description</label><textarea class="form-input" id="p-team_hero_desc" rows="2"></textarea></div>
+      </div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header"><span>Inquiry Page Hero</span><span class="accordion-icon">▼</span></div>
+      <div class="accordion-content">
+        <div class="form-group"><label class="form-label">Overline</label><input type="text" class="form-input" id="p-inquiry_hero_overline"></div>
+        <div class="form-group"><label class="form-label">Title</label><input type="text" class="form-input" id="p-inquiry_hero_title"></div>
+        <div class="form-group"><label class="form-label">Description</label><textarea class="form-input" id="p-inquiry_hero_desc" rows="2"></textarea></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. CEO Spotlight Panel -->
+  <div class="cms-panel" id="panel-ceo">
+    <div class="section-header">
+      <h3>Founder & Director Profile</h3>
+      <button class="btn btn-primary btn-sm" id="btn-save-ceo">Save Founder Profile</button>
+    </div>
+    <div class="card" style="padding: var(--space-lg); border-color: rgba(107,63,160,0.06);">
+      <div class="split split-50-50">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" id="ceo-name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Title / Role</label>
+          <input type="text" class="form-input" id="ceo-title" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Avatar Photo</label>
+        <div class="upload-zone" id="ceo-upload-zone">
+          <div style="font-size: 1.5rem; color: var(--lc-plum); margin-bottom: 0.5rem;">⎗</div>
+          <h4 style="font-size: var(--text-sm);">Drag image here or click to browse</h4>
+          <input type="file" id="ceo-file-input" accept="image/*" style="display: none;">
+        </div>
+        <div style="display:flex; align-items:flex-start; gap:0.5rem;">
+          <img id="ceo-preview" class="img-preview-thumb">
+          <input type="text" class="form-input" id="ceo-image" style="margin-top: 0.5rem;" placeholder="Or paste image URL..." oninput="updatePreview(this, 'ceo-preview')">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Vision Statement</label>
+        <textarea class="form-input" id="ceo-vision" rows="2"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Bio Details Paragraph 1</label>
+        <textarea class="form-input" id="ceo-bio-1" rows="3" required></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Bio Details Paragraph 2</label>
+        <textarea class="form-input" id="ceo-bio-2" rows="3"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Bio Details Paragraph 3</label>
+        <textarea class="form-input" id="ceo-bio-3" rows="3"></textarea>
+      </div>
+      
+      <div class="split split-50-50" style="margin-top: 1.5rem;">
+        <div class="form-group">
+          <label class="form-label">LinkedIn URL</label>
+          <input type="text" class="form-input" id="ceo-linkedin">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Instagram URL</label>
+          <input type="text" class="form-input" id="ceo-instagram">
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top: 1.5rem;">
+        <label class="form-label">Belief Statements</label>
+        <div id="ceo-beliefs-editor" class="list-editor"></div>
+        <button class="btn-add-list-item" onclick="addListItem('ceo-beliefs-editor', '')">+ Add Belief Statement</button>
+      </div>
+
+      <div class="form-group" style="margin-top: 1.5rem;">
+        <label class="form-label">Achievements (JSON Array: [{"label":"", "value":""}])</label>
+        <textarea class="form-input" id="ceo-achievements" rows="3"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Press Quotes (JSON Array: [{"quote":"", "context":""}])</label>
+        <textarea class="form-input" id="ceo-quotes" rows="3"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Team Collective Panel -->
+  <div class="cms-panel" id="panel-team">
+    <div class="section-header">
+      <h3>Team Members Database</h3>
+      <div style="display:flex; gap:0.5rem;">
+        <input type="text" id="search-team" class="table-search" placeholder="Search members...">
+        <button class="btn btn-primary btn-sm" id="btn-add-team-member">+ Add Member</button>
+      </div>
+    </div>
+    
+    <div class="card" style="padding: var(--space-md); border-color: rgba(107,63,160,0.04); overflow-x: auto;">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Photo</th><th>Name</th><th>Role</th><th>Order</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="cms-team-table-body">
+          <!-- Filled dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 7. Services Panel -->
+  <div class="cms-panel" id="panel-services">
+    <div class="section-header">
+      <h3>Core Capabilities</h3>
+      <input type="text" id="search-services" class="table-search" placeholder="Search services...">
+    </div>
+    <div class="card" style="padding: var(--space-md); border-color: rgba(107,63,160,0.04); overflow-x: auto;">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Name</th><th>Tagline</th><th>Active status</th><th>Order</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="cms-services-table-body">
+          <!-- Filled dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 8. Portfolio Panel -->
+  <div class="cms-panel" id="panel-portfolio">
+    <div class="section-header">
+      <h3>Portfolio Commissions</h3>
+      <div style="display:flex; gap:0.5rem;">
+        <input type="text" id="search-portfolio" class="table-search" placeholder="Search portfolio...">
+        <button class="btn btn-primary btn-sm" id="btn-add-project">+ Add Project</button>
+      </div>
+    </div>
+    <div class="card" style="padding: var(--space-md); border-color: rgba(107,63,160,0.04); overflow-x: auto;">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Thumbnail</th><th>Project Title</th><th>Client name</th><th>Category</th><th>Featured</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="cms-portfolio-table-body">
+          <!-- Filled dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 9. Packages Panel -->
+  <div class="cms-panel" id="panel-packages">
+    <div class="section-header">
+      <h3>Service Packages & Addons</h3>
+      <div style="display:flex; gap:0.5rem;">
+        <button class="btn btn-secondary btn-sm" id="btn-add-addon">+ Add Addon</button>
+        <button class="btn btn-primary btn-sm" id="btn-add-package">+ Add Package</button>
+      </div>
+    </div>
+    
+    <div class="card" style="padding: var(--space-md); border-color: rgba(107,63,160,0.04); overflow-x: auto; margin-bottom: var(--space-lg);">
+      <h4 style="margin-bottom: 1rem; color: var(--lc-plum);">Main Packages</h4>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Name</th><th>Tagline</th><th>Price</th><th>Recommended</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="cms-packages-table-body">
+          <!-- Filled dynamically -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" style="padding: var(--space-md); border-color: rgba(107,63,160,0.04); overflow-x: auto;">
+      <h4 style="margin-bottom: 1rem; color: var(--lc-plum);">Package Add-ons</h4>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Name</th><th>Description</th><th>Price</th><th>Period</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="cms-addons-table-body">
+          <!-- Filled dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 10. Testimonials Panel -->
+  <div class="cms-panel" id="panel-testimonials">
+    <div class="section-header">
+      <h3>Client Testimonials</h3>
+      <div style="display:flex; gap:0.5rem;">
+        <input type="text" id="search-testimonials" class="table-search" placeholder="Search testimonials...">
+        <button class="btn btn-primary btn-sm" id="btn-add-testimonial">+ Add Testimonial</button>
+      </div>
+    </div>
+    <div class="card" style="padding: var(--space-md); border-color: rgba(107,63,160,0.04); overflow-x: auto;">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Photo</th><th>Client</th><th>Company</th><th>Rating</th><th>Featured</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="cms-testimonials-table-body">
+          <!-- Filled dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="cms-modal-overlay">
+    <!-- Team Member Modal -->
+    <div class="modal" id="cms-member-modal">
+      <div class="modal-header">
+        <h3 id="member-modal-title">Add Member</h3>
+        <button class="btn-ghost close-modal-btn">✕</button>
+      </div>
+      <div class="modal-content">
+        <form id="form-team-member">
+          <input type="hidden" id="member-id">
+          <div class="form-group"><label>Name</label><input type="text" class="form-input" id="member-name" required></div>
+          <div class="form-group"><label>Role</label><input type="text" class="form-input" id="member-role" required></div>
+          <div class="form-group">
+            <label>Photo</label>
+            <div class="upload-zone" id="member-upload-zone">
+              <h4>Click or drag image</h4>
+              <input type="file" id="member-file-input" style="display:none">
+            </div>
+            <img id="member-preview" class="img-preview-thumb">
+            <input type="text" class="form-input" id="member-image">
+          </div>
+          <div class="form-group"><label>Bio</label><textarea class="form-input" id="member-bio"></textarea></div>
+          <div class="split split-50-50">
+            <div class="form-group"><label>Order</label><input type="number" class="form-input" id="member-order" value="0"></div>
+            <div class="form-group"><label style="display:inline-block;margin-right:1rem;">Featured</label><input type="checkbox" id="member-featured" style="width:18px;height:18px;accent-color:var(--lc-plum);"></div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Save Member</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Services Modal -->
+    <div class="modal" id="cms-services-modal">
+      <div class="modal-header">
+        <h3>Edit Service</h3>
+        <button class="btn-ghost close-modal-btn">✕</button>
+      </div>
+      <div class="modal-content">
+        <form id="form-service">
+          <input type="hidden" id="service-id">
+          <div class="form-group"><label>Name</label><input type="text" class="form-input" id="service-name" required></div>
+          <div class="form-group"><label>Slug</label><input type="text" class="form-input" id="service-slug"></div>
+          <div class="form-group"><label>Tagline</label><input type="text" class="form-input" id="service-tagline"></div>
+          <div class="form-group"><label>Description</label><textarea class="form-input" id="service-description"></textarea></div>
+          <div class="form-group"><label>Long Description</label><textarea class="form-input" id="service-long-description"></textarea></div>
+          <div class="form-group"><label>Features (JSON)</label><textarea class="form-input" id="service-features"></textarea></div>
+          <div class="form-group"><label>Process (JSON)</label><textarea class="form-input" id="service-process"></textarea></div>
+          <div class="form-group"><label>Tools (JSON)</label><textarea class="form-input" id="service-tools"></textarea></div>
+          <div class="form-group"><label>Results (JSON)</label><textarea class="form-input" id="service-results"></textarea></div>
+          <div class="form-group"><label>FAQ (JSON)</label><textarea class="form-input" id="service-faq"></textarea></div>
+          <div class="split split-50-50">
+            <div class="form-group"><label>Order</label><input type="number" class="form-input" id="service-order" value="0"></div>
+            <div class="form-group"><label style="display:inline-block;margin-right:1rem;">Active</label><input type="checkbox" id="service-active" style="width:18px;height:18px;accent-color:var(--lc-plum);"></div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Save Service</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Portfolio Modal -->
+    <div class="modal" id="cms-portfolio-modal">
+      <div class="modal-header">
+        <h3 id="portfolio-modal-title">Add Project</h3>
+        <button class="btn-ghost close-modal-btn">✕</button>
+      </div>
+      <div class="modal-content">
+        <form id="form-portfolio-project">
+          <input type="hidden" id="project-id">
+          <div class="form-group"><label>Title</label><input type="text" class="form-input" id="project-title" required></div>
+          <div class="form-group"><label>Client</label><input type="text" class="form-input" id="project-client"></div>
+          <div class="form-group"><label>Tag</label><input type="text" class="form-input" id="project-tag"></div>
+          <div class="form-group">
+            <label>Thumbnail</label>
+            <div class="upload-zone" id="portfolio-upload-zone"><h4>Upload Image</h4><input type="file" id="portfolio-file-input" style="display:none"></div>
+            <img id="project-preview" class="img-preview-thumb">
+            <input type="text" class="form-input" id="project-thumbnail">
+          </div>
+          <div class="form-group">
+            <label>Video</label>
+            <div class="upload-zone" id="portfolio-video-zone"><h4>Upload Video</h4><input type="file" id="portfolio-video-input" style="display:none"></div>
+            <input type="text" class="form-input" id="project-video">
+          </div>
+          <div class="form-group">
+            <label>Audio</label>
+            <div class="upload-zone" id="portfolio-audio-zone"><h4>Upload Audio</h4><input type="file" id="portfolio-audio-input" style="display:none"></div>
+            <input type="text" class="form-input" id="project-audio">
+          </div>
+          <div class="form-group"><label>Images (JSON Array)</label><textarea class="form-input" id="project-images"></textarea></div>
+          <div class="form-group"><label>Description</label><textarea class="form-input" id="project-desc"></textarea></div>
+          <div class="form-group"><label>Challenge</label><textarea class="form-input" id="project-challenge"></textarea></div>
+          <div class="form-group"><label>Solution</label><textarea class="form-input" id="project-solution"></textarea></div>
+          <div class="form-group"><label>Live URL</label><input type="text" class="form-input" id="project-link"></div>
+          <div class="form-group"><label>Results (JSON Array)</label><textarea class="form-input" id="project-results"></textarea></div>
+          <div class="form-group"><label>Quote</label><textarea class="form-input" id="project-quote"></textarea></div>
+          <div class="form-group"><label>Quote Author</label><input type="text" class="form-input" id="project-quote-author"></div>
+          <div class="split split-50-50">
+            <div class="form-group"><label>Order</label><input type="number" class="form-input" id="project-order" value="0"></div>
+            <div class="form-group"><label style="display:inline-block;margin-right:1rem;">Featured</label><input type="checkbox" id="project-featured" style="width:18px;height:18px;accent-color:var(--lc-plum);"></div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Save Project</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Packages Modal -->
+    <div class="modal" id="cms-packages-modal">
+      <div class="modal-header">
+        <h3 id="packages-modal-title">Add Package</h3>
+        <button class="btn-ghost close-modal-btn">✕</button>
+      </div>
+      <div class="modal-content">
+        <form id="form-package">
+          <input type="hidden" id="package-id">
+          <div class="form-group"><label>Name</label><input type="text" class="form-input" id="package-name" required></div>
+          <div class="form-group"><label>Slug</label><input type="text" class="form-input" id="package-slug"></div>
+          <div class="form-group"><label>Tagline</label><input type="text" class="form-input" id="package-tagline"></div>
+          <div class="split split-50-50">
+            <div class="form-group"><label>Price</label><input type="number" class="form-input" id="package-price"></div>
+            <div class="form-group"><label>Period</label><input type="text" class="form-input" id="package-period"></div>
+          </div>
+          <div class="form-group"><label>Timeline</label><input type="text" class="form-input" id="package-timeline"></div>
+          <div class="form-group"><label>Expected Outcome</label><input type="text" class="form-input" id="package-outcome"></div>
+          <div class="form-group"><label>Features (JSON)</label><textarea class="form-input" id="package-features"></textarea></div>
+          <div class="form-group"><label>Deliverables (JSON)</label><textarea class="form-input" id="package-deliverables"></textarea></div>
+          <div class="split split-50-50">
+            <div class="form-group"><label>Order</label><input type="number" class="form-input" id="package-order" value="0"></div>
+            <div class="form-group"><label style="display:inline-block;margin-right:1rem;">Recommended</label><input type="checkbox" id="package-recommended" style="width:18px;height:18px;accent-color:var(--lc-plum);"></div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Save Package</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Addons Modal -->
+    <div class="modal" id="cms-addons-modal">
+      <div class="modal-header">
+        <h3 id="addons-modal-title">Add Add-on</h3>
+        <button class="btn-ghost close-modal-btn">✕</button>
+      </div>
+      <div class="modal-content">
+        <form id="form-addon">
+          <input type="hidden" id="addon-id">
+          <div class="form-group"><label>Name</label><input type="text" class="form-input" id="addon-name" required></div>
+          <div class="form-group"><label>Description</label><textarea class="form-input" id="addon-desc"></textarea></div>
+          <div class="split split-50-50">
+            <div class="form-group"><label>Price</label><input type="number" class="form-input" id="addon-price"></div>
+            <div class="form-group"><label>Period</label><input type="text" class="form-input" id="addon-period"></div>
+          </div>
+          <div class="form-group"><label>Order</label><input type="number" class="form-input" id="addon-order" value="0"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Save Add-on</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Testimonials Modal -->
+    <div class="modal" id="cms-testimonials-modal">
+      <div class="modal-header">
+        <h3 id="testimonials-modal-title">Add Testimonial</h3>
+        <button class="btn-ghost close-modal-btn">✕</button>
+      </div>
+      <div class="modal-content">
+        <form id="form-testimonial">
+          <input type="hidden" id="testimonial-id">
+          <div class="form-group"><label>Client Name</label><input type="text" class="form-input" id="testimonial-name" required></div>
+          <div class="form-group"><label>Company</label><input type="text" class="form-input" id="testimonial-company"></div>
+          <div class="form-group"><label>Role</label><input type="text" class="form-input" id="testimonial-role"></div>
+          <div class="form-group">
+            <label>Photo</label>
+            <div class="upload-zone" id="test-upload-zone"><h4>Upload Image</h4><input type="file" id="test-file-input" style="display:none"></div>
+            <img id="testimonial-preview" class="img-preview-thumb">
+            <input type="text" class="form-input" id="testimonial-photo">
+          </div>
+          <div class="form-group"><label>Content</label><textarea class="form-input" id="testimonial-content"></textarea></div>
+          <div class="split split-50-50">
+            <div class="form-group"><label>Rating (1-5)</label><input type="number" class="form-input" id="testimonial-rating" value="5" max="5" min="1"></div>
+            <div class="form-group"><label>Order</label><input type="number" class="form-input" id="testimonial-order" value="0"></div>
+          </div>
+          <div class="split split-50-50">
+            <div class="form-group"><label>Result Metric</label><input type="text" class="form-input" id="testimonial-metric"></div>
+            <div class="form-group"><label>Result Label</label><input type="text" class="form-input" id="testimonial-label"></div>
+          </div>
+          <div class="form-group"><label style="display:inline-block;margin-right:1rem;">Featured</label><input type="checkbox" id="testimonial-featured" style="width:18px;height:18px;accent-color:var(--lc-plum);"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Save Testimonial</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script type="module" src="./content.js"></script>
+</body>
+</html>
+
+
+
+

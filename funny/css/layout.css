@@ -1,0 +1,204 @@
+/* ═══════════════════════════════════════════════════════════════
+   LIGHTCRAFT MEDIA — Layout System
+   Containers, grids, page structure
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Containers ────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+}
+
+.container-wide {
+  max-width: var(--container-wide);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+}
+
+.container-narrow {
+  max-width: var(--container-narrow);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+}
+
+/* ── Sections ──────────────────────────────────────────────── */
+.section {
+  padding: var(--space-section) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-dark {
+  background: var(--lc-dark);
+  color: var(--lc-surface);
+}
+
+.section-dark h1,
+.section-dark h2,
+.section-dark h3,
+.section-dark h4 {
+  color: var(--lc-surface);
+}
+
+.section-dark p {
+  color: var(--lc-ink-light);
+}
+
+.section-alt {
+  background: var(--lc-surface-alt);
+}
+
+.section-warm {
+  background: var(--lc-surface-warm);
+}
+
+/* ── Section Header ────────────────────────────────────────── */
+.section-header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-header .overline {
+  margin-bottom: var(--space-sm);
+  display: block;
+}
+
+.section-header h2 {
+  margin-bottom: var(--space-md);
+}
+
+.section-header p {
+  color: var(--lc-ink-muted);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── Flex Utilities ────────────────────────────────────────── */
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.gap-xs  { gap: var(--space-xs); }
+.gap-sm  { gap: var(--space-sm); }
+.gap-md  { gap: var(--space-md); }
+.gap-lg  { gap: var(--space-lg); }
+.gap-xl  { gap: var(--space-xl); }
+
+/* ── Grid System ───────────────────────────────────────────── */
+.grid {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* ── Split Layout (asymmetric) ─────────────────────────────── */
+.split {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.split-55-45 {
+  grid-template-columns: 55% 1fr;
+}
+
+.split-45-55 {
+  grid-template-columns: 1fr 55%;
+}
+
+.split-60-40 {
+  grid-template-columns: 60% 1fr;
+}
+
+.split-40-60 {
+  grid-template-columns: 1fr 60%;
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .split-55-45,
+  .split-45-55,
+  .split-60-40,
+  .split-40-60 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Page Wrapper ──────────────────────────────────────────── */
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-content {
+  flex: 1;
+  padding-top: var(--nav-height);
+}
+
+/* ── Gradient Divider ──────────────────────────────────────── */
+.gradient-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--grad-brand);
+  border: none;
+  opacity: 0.4;
+}
+
+.gradient-divider-short {
+  width: 80px;
+  height: 2px;
+  background: var(--grad-brand);
+  border: none;
+  border-radius: 1px;
+}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance Ledger — LightCraft OS</title>
+  <link rel="stylesheet" href="../css/variables.css">
+      <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+
+  <!-- KPI stats sum -->
+  <div class="kpi-grid" style="margin-bottom: var(--space-md);">
+    <div class="kpi-card">
+      <div class="kpi-card-label">Gross Income</div>
+      <div class="kpi-card-value" id="gross-income" style="color: #38a169;">$0</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-card-label">Total Expenses</div>
+      <div class="kpi-card-value" id="total-expenses" style="color: #dc3545;">$0</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-card-label">Net profit</div>
+      <div class="kpi-card-value" id="net-profit" style="color: var(--lc-plum);">$0</div>
+    </div>
+  </div>
+
+  <div class="split split-60-40" style="gap: var(--space-md); align-items: flex-start;">
+    
+    <!-- Ledger Table list -->
+    <div class="card" style="padding: var(--space-md); border-color: rgba(107,63,160,0.04);">
+      <h3 style="margin-bottom: var(--space-md);">Transaction Ledger</h3>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Description / Client</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Type</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="finance-ledger-body">
+          <!-- Filled dynamically -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Add Transaction form -->
+    <div class="card" style="padding: var(--space-md); border-color: rgba(107,63,160,0.04);">
+      <h3 style="margin-bottom: var(--space-md);">Log Ledger Entry</h3>
+      <form id="finance-log-form">
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input type="date" id="fin-date" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Client Name / Recipient</label>
+          <input type="text" id="fin-client" class="form-input" required placeholder="Onyx Switzerland">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <input type="text" id="fin-category" class="form-input" required placeholder="Project milestone, Server hosting">
+        </div>
+        <div class="split split-50-50">
+          <div class="form-group">
+            <label class="form-label">Amount (USD)</label>
+            <input type="number" id="fin-amount" class="form-input" required placeholder="2500">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Type</label>
+            <select id="fin-type" class="form-input">
+              <option value="income" selected>Income (+)</option>
+              <option value="expense">Expense (-)</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Log Entry →</button>
+      </form>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script type="module">
+    import { checkAuthAndInjectLayout } from './layout.js';
+    import { fetchSection, insertRecord, deleteRecord } from '../js/supabase.js';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 1. Inject layout frame
+      const auth = await checkAuthAndInjectLayout('Finance Ledger');
+      if (!auth) return;
+
+      const ledgerBody = document.getElementById('finance-ledger-body');
+      const form = document.getElementById('finance-log-form');
+
+      // Set default date to today
+      document.getElementById('fin-date').valueAsDate = new Date();
+
+      const loadFinance = async () => {
+        const entries = await fetchSection('finance_entries');
+        
+        // Sort entries by date descending
+        entries.sort((a,b) => new Date(b.date) - new Date(a.date));
+
+        let gross = 0;
+        let expenses = 0;
+
+        ledgerBody.innerHTML = entries.map(e => {
+          const isIncome = e.type === 'income';
+          const amt = Number(e.amount);
+          
+          if (isIncome) {
+            gross += amt;
+          } else {
+            expenses += amt;
+          }
+
+          return `
+            <tr>
+              <td><span style="font-family: var(--font-mono); font-size:var(--text-xs);">${e.date}</span></td>
+              <td><strong>${e.client_name || 'General'}</strong></td>
+              <td><span class="chip" style="font-size:10px;">${e.category}</span></td>
+              <td><span style="font-family: var(--font-mono); font-weight:500; color: ${isIncome ? '#38a169' : '#dc3545'}">${isIncome ? '+' : '-'}$${amt.toLocaleString()}</span></td>
+              <td><span class="badge ${isIncome ? 'badge-sparkle' : 'badge-lavender'}" style="font-size:8px; padding:1px 3px;">${e.type}</span></td>
+              <td><button class="btn btn-ghost btn-sm btn-del-fin" data-id="${e.id}" style="color:var(--lc-blush); cursor:pointer; font-size:10px;">Delete</button></td>
+            </tr>
+          `;
+        }).join('');
+
+        // Populate metrics
+        document.getElementById('gross-income').innerText = `$${gross.toLocaleString()}`;
+        document.getElementById('total-expenses').innerText = `$${expenses.toLocaleString()}`;
+        document.getElementById('net-profit').innerText = `$${(gross - expenses).toLocaleString()}`;
+
+        // Bind delete buttons
+        ledgerBody.querySelectorAll('.btn-del-fin').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            if (confirm('Delete this ledger entry?')) {
+              await deleteRecord('finance_entries', btn.getAttribute('data-id'));
+              loadFinance();
+            }
+          });
+        });
+      };
+
+      // Form submission
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const record = {
+          date: document.getElementById('fin-date').value,
+          client_name: document.getElementById('fin-client').value,
+          category: document.getElementById('fin-category').value,
+          amount: parseFloat(document.getElementById('fin-amount').value),
+          type: document.getElementById('fin-type').value,
+          currency: 'USD'
+        };
+
+        try {
+          await insertRecord('finance_entries', record);
+          form.reset();
+          document.getElementById('fin-date').valueAsDate = new Date();
+          loadFinance();
+        } catch (err) {
+          console.error(err);
+        }
+      });
+
+      // Initial load
+      loadFinance();
+    });
+  </script>
+</body>
+</html>
+
+

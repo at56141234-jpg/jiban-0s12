@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM Board — LightCraft OS</title>
+  <link rel="stylesheet" href="../css/variables.css">
+      <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <style>
+    /* Details drawer specific styling */
+    .lead-drawer {
+      position: fixed;
+      top: 0;
+      right: -450px;
+      width: 450px;
+      bottom: 0;
+      background: var(--lc-surface);
+      border-left: 1px solid rgba(107,63,160,0.08);
+      z-index: 10000;
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-lg);
+      transition: right 0.4s var(--ease-out-expo);
+      overflow-y: auto;
+    }
+    .lead-drawer.active {
+      right: 0;
+    }
+    .lead-drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(26,16,37,0.3);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: opacity 0.3s;
+    }
+    .lead-drawer-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .note-item {
+      font-size: var(--text-xs);
+      background: var(--lc-surface-alt);
+      padding: 0.5rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Kanban Columns Board -->
+  <div class="kanban-board" id="crm-kanban-board">
+    
+    <!-- columns rendered dynamically -->
+    <div class="kanban-column" data-status="new">
+      <div class="kanban-column-header">
+        <span class="kanban-column-title">New</span>
+        <span class="kanban-column-count">0</span>
+      </div>
+      <div class="kanban-column-list"></div>
+    </div>
+
+    <div class="kanban-column" data-status="contacted">
+      <div class="kanban-column-header">
+        <span class="kanban-column-title">Contacted</span>
+        <span class="kanban-column-count">0</span>
+      </div>
+      <div class="kanban-column-list"></div>
+    </div>
+
+    <div class="kanban-column" data-status="proposal_sent">
+      <div class="kanban-column-header">
+        <span class="kanban-column-title">Proposal Sent</span>
+        <span class="kanban-column-count">0</span>
+      </div>
+      <div class="kanban-column-list"></div>
+    </div>
+
+    <div class="kanban-column" data-status="negotiating">
+      <div class="kanban-column-header">
+        <span class="kanban-column-title">Negotiating</span>
+        <span class="kanban-column-count">0</span>
+      </div>
+      <div class="kanban-column-list"></div>
+    </div>
+
+    <div class="kanban-column" data-status="converted">
+      <div class="kanban-column-header">
+        <span class="kanban-column-title">Converted</span>
+        <span class="kanban-column-count">0</span>
+      </div>
+      <div class="kanban-column-list"></div>
+    </div>
+
+    <div class="kanban-column" data-status="closed_lost">
+      <div class="kanban-column-header">
+        <span class="kanban-column-title">Closed Lost</span>
+        <span class="kanban-column-count">0</span>
+      </div>
+      <div class="kanban-column-list"></div>
+    </div>
+
+  </div>
+
+  <!-- Detail side drawer overlay -->
+  <div class="lead-drawer-overlay" id="crm-drawer-overlay"></div>
+  
+  <!-- Detail side drawer -->
+  <div class="lead-drawer" id="crm-lead-drawer">
+    <button class="btn-ghost" id="crm-close-drawer-btn" style="position: absolute; top: 1rem; right: 1rem; cursor: pointer;">✕ Close</button>
+    <div id="crm-drawer-content" style="margin-top: 2rem;">
+      <!-- Loaded dynamically on card click -->
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script type="module">
+    import { checkAuthAndInjectLayout } from './layout.js';
+    import { fetchSection, updateRecord, insertRecord } from '../js/supabase.js';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 1. Inject layout frame
+      const auth = await checkAuthAndInjectLayout('CRM Pipelines');
+      if (!auth) return;
+
+      const board = document.getElementById('crm-kanban-board');
+      const drawer = document.getElementById('crm-lead-drawer');
+      const overlay = document.getElementById('crm-drawer-overlay');
+      const closeBtn = document.getElementById('crm-close-drawer-btn');
+      const drawerContent = document.getElementById('crm-drawer-content');
+
+      let leads = [];
+      let activeLead = null;
+
+      const refreshBoard = async () => {
+        leads = await fetchSection('leads');
+        
+        const statuses = ['new', 'contacted', 'proposal_sent', 'negotiating', 'converted', 'closed_lost'];
+        
+        statuses.forEach(status => {
+          const col = board.querySelector(`.kanban-column[data-status="${status}"]`);
+          const list = col.querySelector('.kanban-column-list');
+          const count = col.querySelector('.kanban-column-count');
+          
+          const filtered = leads.filter(l => l.status === status);
+          count.innerText = filtered.length;
+          
+          list.innerHTML = filtered.map(l => `
+            <div class="kanban-card" data-id="${l.id}" draggable="true">
+              <div class="kanban-card-name">${l.full_name}</div>
+              <div class="kanban-card-email">${l.company}</div>
+              <div class="kanban-card-meta">
+                <span class="badge ${l.urgency === 'hot' ? 'badge-sparkle' : 'badge-lavender'}" style="font-size: 9px; padding: 1px 4px;">${l.urgency}</span>
+                <span style="font-size: 10px; font-family: var(--font-mono); color: var(--lc-ink-muted);">${l.budget_range}</span>
+              </div>
+            </div>
+          `).join('');
+
+          // Bind Drag Start
+          list.querySelectorAll('.kanban-card').forEach(card => {
+            card.addEventListener('dragstart', (e) => {
+              card.classList.add('dragging');
+              e.dataTransfer.setData('text/plain', card.getAttribute('data-id'));
+            });
+
+            card.addEventListener('dragend', () => {
+              card.classList.remove('dragging');
+            });
+
+            // Card click to open details drawer
+            card.addEventListener('click', () => {
+              const id = card.getAttribute('data-id');
+              const lead = leads.find(item => item.id === id);
+              if (lead) openLeadDrawer(lead);
+            });
+          });
+        });
+      };
+
+      // Drag and drop column listeners
+      board.querySelectorAll('.kanban-column').forEach(col => {
+        const list = col.querySelector('.kanban-column-list');
+        const status = col.getAttribute('data-status');
+
+        col.addEventListener('dragover', (e) => {
+          e.preventDefault();
+        });
+
+        col.addEventListener('drop', async (e) => {
+          e.preventDefault();
+          const id = e.dataTransfer.getData('text/plain');
+          const card = document.querySelector(`.kanban-card[data-id="${id}"]`);
+          if (card) {
+            // Update database record status
+            await updateRecord('leads', id, { status });
+            
+            // Record status change history
+            await insertRecord('lead_status_history', {
+              lead_id: id,
+              old_status: leads.find(l => l.id === id)?.status || 'unknown',
+              new_status: status
+            });
+
+            // Re-render board
+            refreshBoard();
+          }
+        });
+      });
+
+      // Open Lead Drawer details
+      const openLeadDrawer = async (lead) => {
+        activeLead = lead;
+        
+        let filesList = [];
+        try {
+          filesList = JSON.parse(lead.files) || [];
+        } catch (e) {}
+
+        // Fetch notes for this lead
+        let notes = [];
+        try {
+          notes = await fetchSection('lead_notes', { lead_id: lead.id });
+        } catch(e) {}
+
+        drawerContent.innerHTML = `
+          <span class="overline" style="color: var(--lc-plum);">${lead.urgency.toUpperCase()} URGENCY</span>
+          <h2 style="margin-top: 0.5rem; margin-bottom: 0.25rem;">${lead.full_name}</h2>
+          <div style="font-size: var(--text-sm); color: var(--lc-ink-muted); margin-bottom: var(--space-md);">${lead.company}</div>
+
+          <div class="form-group">
+            <label class="form-label">Postured Status</label>
+            <select class="form-input" id="drawer-lead-status">
+              <option value="new" ${lead.status === 'new' ? 'selected' : ''}>New</option>
+              <option value="contacted" ${lead.status === 'contacted' ? 'selected' : ''}>Contacted</option>
+              <option value="proposal_sent" ${lead.status === 'proposal_sent' ? 'selected' : ''}>Proposal Sent</option>
+              <option value="negotiating" ${lead.status === 'negotiating' ? 'selected' : ''}>Negotiating</option>
+              <option value="converted" ${lead.status === 'converted' ? 'selected' : ''}>Converted</option>
+              <option value="closed_lost" ${lead.status === 'closed_lost' ? 'selected' : ''}>Closed Lost</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Lead Urgency</label>
+            <select class="form-input" id="drawer-lead-urgency">
+              <option value="hot" ${lead.urgency === 'hot' ? 'selected' : ''}>Hot</option>
+              <option value="warm" ${lead.urgency === 'warm' ? 'selected' : ''}>Warm</option>
+              <option value="cold" ${lead.urgency === 'cold' ? 'selected' : ''}>Cold</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom: 1rem; border-top: 1px solid rgba(107,63,160,0.04); padding-top: 1rem;">
+            <strong>Email:</strong> <span>${lead.email}</span><br>
+            <strong>Phone:</strong> <span>${lead.phone || 'N/A'}</span><br>
+            <strong>Budget:</strong> <span>${lead.budget_range}</span><br>
+            <strong>Timeline:</strong> <span>${lead.timeline}</span>
+          </div>
+
+          <div style="margin-bottom: 1rem;">
+            <strong>Brief Statement:</strong>
+            <p style="font-size: var(--text-xs); background: var(--lc-surface-alt); padding: 0.5rem; border-radius: var(--radius-sm); margin-top: 0.25rem;">${lead.brief}</p>
+          </div>
+
+          <!-- Attachments list -->
+          <div style="margin-bottom: 1rem;">
+            <strong>Uploaded Assets:</strong>
+            <div style="display: flex; flex-direction: column; gap: 0.25rem; margin-top: 0.25rem;">
+              ${filesList.map(f => `
+                <a href="${f.file_url}" target="_blank" style="font-size:var(--text-xs); color:var(--lc-plum); text-decoration:underline;">${f.filename}</a>
+              `).join('') || '<span style="font-size:var(--text-xs); color:var(--lc-ink-muted);">None</span>'}
+            </div>
+          </div>
+
+          <!-- Notes section -->
+          <div style="margin-top: var(--space-md); border-top: 1px solid rgba(107,63,160,0.04); padding-top: 1rem;">
+            <h4>Internal Follow-up Notes</h4>
+            <div style="margin-top: 0.5rem;" id="drawer-notes-list">
+              ${notes.map(n => `
+                <div class="note-item">
+                  <div>${n.note}</div>
+                  <div style="font-size: 8px; color: var(--lc-ink-muted); margin-top: 2px;">${new Date(n.created_at).toLocaleString()}</div>
+                </div>
+              `).join('') || '<p style="font-size:10px; color:var(--lc-ink-muted);">No logs added yet.</p>'}
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+              <input type="text" class="form-input form-input-sm" id="new-note-input" placeholder="Add follow-up note...">
+              <button class="btn btn-primary btn-sm" id="add-note-btn" style="flex-shrink:0;">Add</button>
+            </div>
+          </div>
+        `;
+
+        drawer.classList.add('active');
+        overlay.classList.add('active');
+
+        // Bind update triggers inside drawer
+        document.getElementById('drawer-lead-status').addEventListener('change', async (e) => {
+          await updateRecord('leads', lead.id, { status: e.target.value });
+          refreshBoard();
+        });
+
+        document.getElementById('drawer-lead-urgency').addEventListener('change', async (e) => {
+          await updateRecord('leads', lead.id, { urgency: e.target.value });
+          refreshBoard();
+        });
+
+        // Add note trigger
+        document.getElementById('add-note-btn').addEventListener('click', async () => {
+          const noteInput = document.getElementById('new-note-input');
+          const text = noteInput.value.trim();
+          if (text) {
+            await insertRecord('lead_notes', {
+              lead_id: lead.id,
+              note: text
+            });
+            noteInput.value = '';
+            // Refresh notes list view
+            openLeadDrawer(lead);
+          }
+        });
+      };
+
+      // Close drawer trigger
+      closeBtn.addEventListener('click', () => {
+        drawer.classList.remove('active');
+        overlay.classList.remove('active');
+        activeLead = null;
+      });
+
+      overlay.addEventListener('click', () => {
+        drawer.classList.remove('active');
+        overlay.classList.remove('active');
+        activeLead = null;
+      });
+
+      // Initial load
+      refreshBoard();
+    });
+  </script>
+</body>
+</html>
+
+

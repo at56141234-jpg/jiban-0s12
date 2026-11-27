@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Site Editor — LightCraft OS</title>
+  <link rel="stylesheet" href="../css/variables.css">
+      <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <style>
+    .live-filters {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: var(--space-md);
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+    .filter-btn {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(107,63,160,0.1);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      color: var(--lc-ink-muted);
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: rgba(201,168,224,0.15);
+      color: var(--lc-plum);
+      border-color: var(--lc-lavender);
+    }
+    .element-card {
+      background: var(--lc-surface);
+      border: 1px solid rgba(107,63,160,0.06);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      margin-bottom: 0.5rem;
+      transition: all 0.2s;
+    }
+    .element-card:hover {
+      box-shadow: var(--shadow-sm);
+      border-color: rgba(107,63,160,0.15);
+    }
+    .element-preview {
+      width: 120px;
+      height: 90px;
+      border-radius: var(--radius-sm);
+      background: rgba(0,0,0,0.03);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .element-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .element-preview .text-icon {
+      font-size: 2rem;
+      color: var(--lc-ink-light);
+    }
+    .element-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .element-type-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      background: rgba(201,168,224,0.1);
+      color: var(--lc-plum);
+      border-radius: var(--radius-sm);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+    .element-location {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--lc-ink-muted);
+      margin-bottom: 0.5rem;
+    }
+    .element-title {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .element-desc {
+      font-size: var(--text-xs);
+      color: var(--lc-ink-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .element-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Action Area -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <div>
+      <h3 style="margin: 0; color: #fff;">Live Site Editor</h3>
+      <p style="font-size: 0.85rem; color: var(--cms-text-muted); margin: 0.25rem 0 0 0;">Manage content visually with real-time preview.</p>
+    </div>
+    <button class="btn btn-primary" id="btn-add-new">+ Add Content</button>
+  </div>
+
+  <div style="display: flex; gap: 1.5rem; height: calc(100vh - 160px);">
+    <!-- Left Column: Controls -->
+    <div style="width: 380px; flex-shrink: 0; display: flex; flex-direction: column;">
+      <div class="live-filters" id="live-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="image">Images</button>
+        <button class="filter-btn" data-filter="text">Text</button>
+        <button class="filter-btn" data-filter="video">Video</button>
+      </div>
+
+      <div id="live-elements-list" style="flex: 1; overflow-y: auto; padding-right: 0.5rem;">
+        <div class="skeleton" style="height: 120px; width: 100%; margin-bottom: 1rem; border-radius: 8px;"></div>
+        <div class="skeleton" style="height: 120px; width: 100%; margin-bottom: 1rem; border-radius: 8px;"></div>
+      </div>
+    </div>
+    
+    <!-- Right Column: Live Preview iframe -->
+    <div style="flex: 1; border: 1px solid var(--cms-border); border-radius: var(--cms-radius-md); overflow: hidden; background: #fff; position: relative;">
+      <div style="position: absolute; top: 1rem; right: 1rem; background: rgba(0,0,0,0.7); color: #fff; padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.75rem; z-index: 10; backdrop-filter: blur(4px);">
+        <span class="sync-dot" style="display:inline-block; margin-right:6px;"></span> Live Preview
+      </div>
+      <iframe src="../index.html" style="width: 100%; height: 100%; border: none;"></iframe>
+    </div>
+  </div>
+
+  <!-- Add New Data Modal -->
+  <div class="modal-overlay" id="add-modal-overlay">
+    <div class="modal">
+      <button class="btn-ghost" id="close-add-modal" style="position: absolute; top: 1rem; right: 1rem;">✕</button>
+      <h3>Add New Element</h3>
+      <form id="form-add-element" style="margin-top: 1.5rem;">
+        <div class="form-group">
+          <label class="form-label">Element Type</label>
+          <select id="new-elem-type" class="form-input" required>
+            <option value="site_settings">Global Setting (Text)</option>
+            <option value="portfolio_projects">Portfolio Project</option>
+            <option value="team_members">Team Member</option>
+            <option value="media_library">Media Library Asset</option>
+          </select>
+        </div>
+        
+        <div class="form-group" id="group-title">
+          <label class="form-label">Title / Label / Name</label>
+          <input type="text" id="new-elem-title" class="form-input" required>
+        </div>
+
+        <div class="form-group" id="group-content">
+          <label class="form-label">Text Content / Description</label>
+          <textarea id="new-elem-content" class="form-input" rows="3"></textarea>
+        </div>
+
+        <div class="form-group" id="group-upload">
+          <label class="form-label">Upload Image / Video / Audio</label>
+          <div class="upload-zone" id="master-upload-zone">
+            <div class="upload-zone-icon">⎗</div>
+            <h4>Drag & Drop media here</h4>
+            <p style="font-size: 11px; opacity:0.6;">or click to browse</p>
+            <input type="file" id="master-file-input" style="display: none;">
+          </div>
+          <input type="text" id="new-elem-media-url" class="form-input" style="margin-top:0.5rem;" placeholder="Or paste media URL">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Deploy to Live Site</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Element Modal -->
+  <div class="modal-overlay" id="edit-modal-overlay">
+    <div class="modal">
+      <button class="btn-ghost" id="close-edit-modal" style="position: absolute; top: 1rem; right: 1rem;">✕</button>
+      <h3>Edit Element</h3>
+      <form id="form-edit-element" style="margin-top: 1.5rem;">
+        <input type="hidden" id="edit-elem-id">
+        <input type="hidden" id="edit-elem-table">
+        <div class="form-group" id="edit-group-title">
+          <label class="form-label" id="edit-label-title">Title / Name / Label</label>
+          <input type="text" id="edit-elem-title" class="form-input" required>
+        </div>
+        <div class="form-group" id="edit-group-content">
+          <label class="form-label" id="edit-label-content">Text Content / Description</label>
+          <textarea id="edit-elem-content" class="form-input" rows="4"></textarea>
+        </div>
+        <div class="form-group" id="edit-group-media">
+          <label class="form-label">Media URL (Image / Video)</label>
+          <input type="text" id="edit-elem-media-url" class="form-input">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script type="module">
+    import { checkAuthAndInjectLayout } from './layout.js';
+    import { fetchSection, deleteRecord, insertRecord, updateRecord } from '../js/supabase.js';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 1. Inject layout frame
+      const auth = await checkAuthAndInjectLayout('Live Site Editor');
+      if (!auth) return;
+
+      const listContainer = document.getElementById('live-elements-list');
+      const filters = document.getElementById('live-filters');
+      let allElements = [];
+
+      // Unified Fetch
+      const loadAllData = async () => {
+        listContainer.innerHTML = '<div class="skeleton" style="height: 120px; width: 100%; margin-bottom: 1rem;"></div>';
+        try {
+          const [settings, ceo, team, services, portfolio, media, packages] = await Promise.all([
+            fetchSection('site_settings').catch(()=>[]),
+            fetchSection('ceo').catch(()=>[]),
+            fetchSection('team_members').catch(()=>[]),
+            fetchSection('services').catch(()=>[]),
+            fetchSection('portfolio_projects').catch(()=>[]),
+            fetchSection('media_library').catch(()=>[]),
+            fetchSection('packages').catch(()=>[])
+          ]);
+
+          allElements = [];
+
+          // Map Settings (Text)
+          settings.forEach(s => {
+            allElements.push({
+              id: s.id || s.key,
+              table: 'site_settings',
+              type: 'text',
+              title: s.label || s.key,
+              location: 'Global Site Setting',
+              content: s.value,
+              mediaUrl: null
+            });
+          });
+
+          // Map CEO
+          ceo.forEach(c => {
+            allElements.push({
+              id: c.id, table: 'ceo', type: 'image',
+              title: c.name, location: 'Homepage CEO Section',
+              content: c.vision_statement, mediaUrl: c.image_url
+            });
+          });
+
+          // Map Team
+          team.forEach(t => {
+            allElements.push({
+              id: t.id, table: 'team_members', type: 'image',
+              title: t.name, location: 'Team Collective Area',
+              content: t.role, mediaUrl: t.image_url
+            });
+          });
+
+          // Map Services
+          services.forEach(s => {
+            allElements.push({
+              id: s.id, table: 'services', type: 'text',
+              title: s.name, location: 'Services List',
+              content: s.description, mediaUrl: null
+            });
+          });
+
+          // Map Portfolio
+          portfolio.forEach(p => {
+            allElements.push({
+              id: p.id, table: 'portfolio_projects', type: p.video_url ? 'video' : 'image',
+              title: p.title, location: 'Portfolio / Showcase Grid',
+              content: p.client_name, mediaUrl: p.thumbnail_url,
+              videoUrl: p.video_url
+            });
+          });
+
+          // Map Media Library
+          media.forEach(m => {
+            let type = 'image';
+            if (m.mime_type && m.mime_type.includes('video')) type = 'video';
+            if (m.mime_type && m.mime_type.includes('audio')) type = 'audio';
+            allElements.push({
+              id: m.id, table: 'media_library', type: type,
+              title: m.filename, location: 'Media Library Storage',
+              content: `Size: ${(m.file_size/1024).toFixed(1)} KB`, mediaUrl: m.file_url
+            });
+          });
+
+          // Map Packages
+          packages.forEach(p => {
+            allElements.push({
+              id: p.id, table: 'packages', type: 'text',
+              title: p.name, location: 'Packages Grid',
+              content: `Price: $${p.price}`, mediaUrl: null
+            });
+          });
+
+          renderElements('all');
+
+        } catch(err) {
+          console.error(err);
+          listContainer.innerHTML = '<div style="color:var(--lc-blush);">Failed to load elements.</div>';
+        }
+      };
+
+      const renderElements = (filterType) => {
+        const filtered = allElements.filter(e => filterType === 'all' || e.type === filterType);
+        
+        if (filtered.length === 0) {
+          listContainer.innerHTML = '<div class="card" style="padding:2rem;text-align:center;color:var(--lc-ink-muted);">No elements found for this filter.</div>';
+          return;
+        }
+
+        listContainer.innerHTML = filtered.map(e => `
+          <div class="element-card" data-id="${e.id}" data-table="${e.table}">
+            <div class="element-preview">
+              ${e.mediaUrl ? `<img src="${e.mediaUrl}" loading="lazy">` : `<div class="text-icon">⚏</div>`}
+            </div>
+            <div class="element-info">
+              <div class="element-type-badge">${e.type}</div>
+              <div class="element-location">⚲ ${e.location}</div>
+              <div class="element-title">${e.title}</div>
+              <div class="element-desc">${e.content || ''}</div>
+              ${e.videoUrl ? `<div class="element-desc" style="color:var(--lc-plum); margin-top:4px;">▶ Video Attached</div>` : ''}
+            </div>
+            <div class="element-actions">
+              <button class="btn btn-secondary btn-sm btn-edit-elem" data-id="${e.id}" data-table="${e.table}" style="cursor:pointer;">Edit</button>
+              <button class="btn btn-ghost btn-sm btn-del" data-id="${e.id}" data-table="${e.table}" style="color:var(--lc-blush); border:1px solid rgba(107,63,160,0.1); cursor:pointer;">Delete</button>
+            </div>
+          </div>
+        `).join('');
+
+        // Bind edit
+        listContainer.querySelectorAll('.btn-edit-elem').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const table = btn.getAttribute('data-table');
+            const id = btn.getAttribute('data-id');
+            const elem = allElements.find(e => e.id === id && e.table === table);
+            if (!elem) return;
+
+            document.getElementById('edit-elem-id').value = id;
+            document.getElementById('edit-elem-table').value = table;
+            
+            const groupTitle = document.getElementById('edit-group-title');
+            const groupContent = document.getElementById('edit-group-content');
+            const groupMedia = document.getElementById('edit-group-media');
+            
+            const inputTitle = document.getElementById('edit-elem-title');
+            const inputContent = document.getElementById('edit-elem-content');
+            const inputMedia = document.getElementById('edit-elem-media-url');
+            
+            inputTitle.value = elem.title || '';
+            inputContent.value = elem.content || '';
+            inputMedia.value = elem.mediaUrl || '';
+            
+            if (elem.type === 'text') {
+               groupMedia.style.display = 'none';
+               groupTitle.style.display = 'block';
+               groupContent.style.display = 'block';
+            } else {
+               groupMedia.style.display = 'block';
+               groupTitle.style.display = 'block';
+               if(table === 'ceo' || table === 'team_members' || table === 'portfolio_projects') {
+                  groupContent.style.display = 'block';
+               } else {
+                  groupContent.style.display = 'none';
+               }
+            }
+            
+            document.getElementById('edit-modal-overlay').classList.add('active');
+          });
+        });
+
+        // Bind delete
+        listContainer.querySelectorAll('.btn-del').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const table = btn.getAttribute('data-table');
+            const id = btn.getAttribute('data-id');
+            if (confirm(`Remove this element from the live site?`)) {
+              try {
+                if (table === 'site_settings') {
+                  alert('Core site settings cannot be entirely deleted, please use CMS Content tab to edit them safely.');
+                  return;
+                }
+                btn.innerText = '...';
+                await deleteRecord(table, id);
+                await loadAllData();
+              } catch (e) {
+                alert('Failed to delete: ' + e.message);
+              }
+            }
+          });
+        });
+      };
+
+      // Filters
+      filters.addEventListener('click', (e) => {
+        if (e.target.classList.contains('filter-btn')) {
+          filters.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          e.target.classList.add('active');
+          renderElements(e.target.getAttribute('data-filter'));
+        }
+      });
+
+      // Add Modal
+      const addModal = document.getElementById('add-modal-overlay');
+      document.getElementById('btn-add-new').addEventListener('click', () => addModal.classList.add('active'));
+      document.getElementById('close-add-modal').addEventListener('click', () => addModal.classList.remove('active'));
+
+      // Drag/Drop Upload handler inside modal
+      const zone = document.getElementById('master-upload-zone');
+      const input = document.getElementById('master-file-input');
+      const urlInput = document.getElementById('new-elem-media-url');
+
+      zone.addEventListener('click', () => input.click());
+      zone.addEventListener('dragenter', (e) => e.preventDefault());
+      zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.style.background = 'rgba(201,168,224,0.1)'; });
+      zone.addEventListener('dragleave', () => { zone.style.background = ''; });
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault(); zone.style.background = '';
+        if (e.dataTransfer.files.length > 0) handleMockUpload(e.dataTransfer.files[0]);
+      });
+      input.addEventListener('change', () => {
+        if (input.files.length > 0) handleMockUpload(input.files[0]);
+      });
+
+      function handleMockUpload(file) {
+        zone.querySelector('h4').innerText = 'Uploading...';
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          setTimeout(() => {
+            urlInput.value = e.target.result;
+            zone.querySelector('h4').innerText = '✓ Done: ' + file.name;
+          }, 800);
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Add Form Submit
+      document.getElementById('form-add-element').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const type = document.getElementById('new-elem-type').value;
+        const title = document.getElementById('new-elem-title').value;
+        const content = document.getElementById('new-elem-content').value;
+        const media = document.getElementById('new-elem-media-url').value;
+
+        const btn = e.target.querySelector('button[type="submit"]');
+        btn.innerText = 'Deploying...';
+
+        try {
+          let record = {};
+          if (type === 'site_settings') {
+             record = { key: title.toLowerCase().replace(/ /g,'_'), label: title, value: content, type: 'text' };
+          } else if (type === 'team_members') {
+             record = { name: title, role: content, image_url: media, is_active: true };
+          } else if (type === 'portfolio_projects') {
+             record = { title: title, client_name: content, thumbnail_url: media, is_featured: true, is_published: true };
+          } else if (type === 'media_library') {
+             record = { filename: title, file_url: media, file_type: 'image', mime_type: 'image/jpeg', folder: 'general' };
+          }
+          await insertRecord(type, record);
+          addModal.classList.remove('active');
+          btn.innerText = 'Deploy to Live Site';
+          e.target.reset();
+          loadAllData();
+        } catch (err) {
+          alert('Error adding: ' + err.message);
+          btn.innerText = 'Deploy to Live Site';
+        }
+      });
+
+      // Edit Form Submit
+      document.getElementById('close-edit-modal').addEventListener('click', () => {
+        document.getElementById('edit-modal-overlay').classList.remove('active');
+      });
+
+      document.getElementById('form-edit-element').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('edit-elem-id').value;
+        const table = document.getElementById('edit-elem-table').value;
+        const newTitle = document.getElementById('edit-elem-title').value;
+        const newContent = document.getElementById('edit-elem-content').value;
+        const newMedia = document.getElementById('edit-elem-media-url').value;
+        
+        const btn = e.target.querySelector('button[type="submit"]');
+        btn.innerText = 'Saving...';
+        
+        try {
+          let updates = {};
+          if (table === 'site_settings') {
+            updates.value = newContent;
+            updates.label = newTitle;
+          } else if (table === 'services') {
+            updates.name = newTitle;
+            updates.description = newContent;
+          } else if (table === 'packages') {
+            updates.name = newTitle;
+          } else if (table === 'ceo') {
+            updates.name = newTitle;
+            updates.vision_statement = newContent;
+            updates.image_url = newMedia;
+          } else if (table === 'team_members') {
+            updates.name = newTitle;
+            updates.role = newContent;
+            updates.image_url = newMedia;
+          } else if (table === 'portfolio_projects') {
+            updates.title = newTitle;
+            updates.client_name = newContent;
+            updates.thumbnail_url = newMedia;
+          } else if (table === 'media_library') {
+            updates.filename = newTitle;
+            updates.file_url = newMedia;
+          } else {
+            updates.name = newTitle;
+          }
+          
+          await updateRecord(table, id, updates);
+          document.getElementById('edit-modal-overlay').classList.remove('active');
+          btn.innerText = 'Save Changes';
+          loadAllData();
+        } catch(err) {
+          alert('Error updating: ' + err.message);
+          btn.innerText = 'Save Changes';
+        }
+      });
+
+      // Init
+      loadAllData();
+    });
+  </script>
+</body>
+</html>
+
+
